@@ -23,6 +23,8 @@
   <style>
     html { scroll-behavior: smooth; }
     ::-webkit-scrollbar { width: 5px; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 3px; }
     .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s ease,transform .6s ease; }
     .reveal.visible { opacity:1; transform:none; }
@@ -89,7 +91,7 @@
       <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-xl font-bold mb-3 shadow-lg">KS</div>
       <h1 class="font-bold text-base leading-tight text-slate-900 dark:text-white">Konstantinos Stamatakis</h1>
       <p class="text-xs text-blue-600 dark:text-blue-400 font-medium mt-0.5" x-text="getCurrentFocus().subtitle"></p>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Athens, Greece 🇬🇷 · 🇬🇧</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Athens, Greece 🇬🇷 · London, UK 🇬🇧</p>
       <div class="mt-2.5 inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-medium px-2 py-0.5 rounded-full">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
         Open to opportunities
@@ -169,7 +171,7 @@
           <div class="relative">
             <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white/90 text-xs font-medium px-3 py-1.5 rounded-full mb-5 border border-white/20">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Open to new opportunities · Athens, GR 🇬🇷 · British & Greek 🇬🇧
+              Open to new opportunities
             </div>
             <h1 class="text-3xl md:text-4xl font-bold leading-tight mb-2">Konstantinos Stamatakis</h1>
             <p class="text-lg text-white/80 font-medium mb-4" x-text="getCurrentFocus().heroTitle"></p>
@@ -189,19 +191,21 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
           <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 text-center border border-slate-200 dark:border-slate-700 shadow-sm">
             <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">12+</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Years exp.</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Years commercial experience</div>
           </div>
           <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 text-center border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">10+</div>
+            <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">11+</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Companies</div>
           </div>
           <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 text-center border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="text-xl">🏅</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tube Reader</div>
+            <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">21+</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Projects</div>
           </div>
           <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 text-center border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="text-xl">🏭</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Wire Feeder</div>
+            <div class="text-xl">🏅</div>
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-0.5">Patent Holder</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tube Reader</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Wire Feeder</div>
           </div>
         </div>
       </section>
@@ -225,9 +229,9 @@
           </p>
           <div class="flex flex-wrap gap-2 pt-1">
             <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">📍 Athens, Greece</span>
-            <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">🇬🇷 🇬🇧 Dual citizenship</span>
-            <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">💬 Greek · English (native)</span>
-            <span class="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 px-2.5 py-1 rounded-lg font-medium">✅ Remote · Hybrid · Onsite</span>
+            <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">🇬🇷 🇬🇧 Dual Citizenship</span>
+            <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">💬 Greek (native) · English (proficient)</span>
+            <span class="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 px-2.5 py-1 rounded-lg font-medium">✅ Remote · Hybrid</span>
           </div>
         </div>
       </section>
@@ -243,94 +247,180 @@
         <!-- Focus filter bar (inline, above experience list) -->
         <div id="focus-bar" class="mb-5 bg-white dark:bg-slate-800 rounded-2xl p-3 border border-slate-200 dark:border-slate-700 shadow-sm no-print">
           <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5 px-1">Tailor view by focus area:</p>
-          <div class="flex flex-wrap gap-2">
+          <div class="flex gap-1.5 overflow-x-auto scrollbar-hide">
             <template x-for="f in focuses" :key="f.id">
               <button @click="activeFocus = f.id"
                 :style="activeFocus===f.id ? `background:${f.color}18; border-color:${f.color}; color:${f.color}` : ''"
-                class="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all">
+                class="flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all flex-shrink-0 whitespace-nowrap">
                 <span x-text="f.icon"></span>
                 <span x-text="f.label"></span>
-                <span x-show="activeFocus===f.id" class="ml-0.5 text-xs font-bold">✓</span>
+                <span x-show="activeFocus===f.id" class="ml-0.5 text-[10px] font-bold">✓</span>
               </button>
             </template>
           </div>
           <p x-show="activeFocus !== 'all'" class="text-xs text-slate-400 dark:text-slate-500 mt-2 px-1">
             Showing <span class="font-semibold" x-text="getRelevantCount() + ' of ' + jobs.length + ' roles'"></span> · <button @click="activeFocus='all'" class="underline hover:text-blue-500 transition-colors">Show all</button>
           </p>
+          <!-- Skill search -->
+          <div class="mt-2.5 relative">
+            <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+            <input
+              type="text"
+              x-model="searchQuery"
+              placeholder="Search skill, tech or keyword…"
+              class="w-full pl-8 pr-8 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400/50 transition-all"
+            />
+            <button x-show="searchQuery" @click="searchQuery=''" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <p x-show="searchQuery" class="text-xs text-slate-400 dark:text-slate-500 mt-1.5 px-1">
+            Matching <span class="font-semibold text-blue-500" x-text="'«' + searchQuery + '»'"></span> across experience, education &amp; projects
+          </p>
+
+          <!-- Job description tailoring -->
+          <div class="mt-2.5 border-t border-slate-100 dark:border-slate-700/50 pt-2.5">
+            <button @click="jobDescOpen = !jobDescOpen"
+              class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-colors w-full text-left">
+              <svg class="w-3 h-3 transition-transform" :class="jobDescOpen ? 'rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              <span>🎯 Tailor to a job description</span>
+            </button>
+            <div x-show="jobDescOpen" x-transition class="mt-2">
+              <textarea
+                x-model="jobDesc"
+                placeholder="Paste the job description here…"
+                rows="4"
+                class="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 placeholder-slate-400 p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-400/50 resize-none transition-all"
+              ></textarea>
+              <div class="flex items-center gap-2 mt-1.5">
+                <button @click="extractJobKeywords()"
+                  class="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 text-white transition-colors">
+                  Extract Keywords
+                </button>
+                <button x-show="jobKeywords.length" @click="jobKeywords=[]; jobDesc=''; searchQuery=''"
+                  class="text-[11px] text-slate-400 hover:text-slate-600 transition-colors">
+                  Clear
+                </button>
+              </div>
+              <!-- Matched keywords -->
+              <div x-show="jobKeywords.length" class="mt-2.5">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Found in your CV — click to highlight:</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <template x-for="kw in jobKeywords" :key="kw">
+                    <button @click="searchQuery = (searchQuery === kw ? '' : kw)"
+                      class="text-[11px] font-medium px-2 py-0.5 rounded-full border transition-all"
+                      :class="searchQuery === kw
+                        ? 'bg-blue-500 border-blue-500 text-white'
+                        : 'border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-blue-400'">
+                      <span x-text="kw"></span>
+                    </button>
+                  </template>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-1.5" x-text="jobKeywords.length + ' skills matched from job description'"></p>
+              </div>
+              <p x-show="jobDesc.trim() && jobKeywords.length === 0" class="text-[11px] text-slate-400 mt-1.5">
+                No matching skills found — try a different description.
+              </p>
+            </div>
+          </div>
         </div>
 
         <!-- Job accordion list -->
-        <div class="space-y-1.5">
-          <template x-for="job in jobs" :key="job.id">
-            <div
-              :class="activeFocus !== 'all' && !job.tags.includes(activeFocus) ? 'opacity-35 saturate-0' : 'opacity-100'"
-              class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md"
-              :style="activeFocus !== 'all' && job.tags.includes(activeFocus) ? `border-left: 3px solid ${getCurrentFocusColor()}` : ''"
-            >
-              <!-- Collapsed row — always visible -->
-              <div @click="job.open = !job.open" class="flex items-start gap-3 p-4 cursor-pointer select-none group">
-                <div class="flex-1 min-w-0">
-                  <!-- Role + type badge -->
-                  <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                    <h3 class="font-semibold text-sm text-slate-900 dark:text-white leading-snug" x-text="job.role"></h3>
-                    <span class="text-xs px-1.5 py-0.5 rounded font-medium flex-shrink-0"
-                      :style="`background:${getTypeColor(job.type)}18; color:${getTypeColor(job.type)}`"
-                      x-text="job.type"></span>
-                    <span x-show="job.badge" class="text-xs text-amber-600 dark:text-amber-400 font-medium" x-text="job.badge"></span>
-                  </div>
-                  <!-- Company + period + location -->
-                  <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                    <a :href="job.links[0].url" target="_blank" @click.stop class="font-semibold text-blue-600 dark:text-blue-400 hover:underline" x-text="job.company"></a>
-                    <span class="text-slate-300 dark:text-slate-600">·</span>
-                    <span class="font-mono text-slate-500 dark:text-slate-400" x-text="job.period"></span>
-                    <span class="text-slate-300 dark:text-slate-600">·</span>
-                    <span class="text-slate-500 dark:text-slate-400" x-text="job.location"></span>
-                  </div>
-                  <!-- Focus tags -->
-                  <div class="flex flex-wrap gap-1 mt-1.5">
-                    <template x-for="tag in job.tags" :key="tag">
-                      <span class="text-xs px-1.5 py-0.5 rounded-full font-medium"
-                        :style="`background:${getFocusById(tag).color}15; color:${getFocusById(tag).color}`"
-                        x-text="getFocusById(tag).icon + ' ' + getFocusById(tag).label"></span>
-                    </template>
-                  </div>
+        <div class="space-y-0">
+          <template x-for="entry in getTimelineEntries()" :key="entry._type === 'yearMarker' ? 'ym-' + entry.year : entry._jobRef.id">
+            <!-- Single wrapper per entry; x-show handles yearMarker vs job -->
+            <div>
+
+              <!-- Year marker row -->
+              <div x-show="entry._type === 'yearMarker'" class="flex items-center gap-2 sm:gap-3" style="height:2rem;">
+                <div class="hidden sm:block relative flex-shrink-0 w-8 self-stretch">
+                  <div class="absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-700" style="transform:translateX(-50%)"></div>
+                  <span class="absolute text-[9px] font-mono text-slate-300 dark:text-slate-600 leading-none"
+                    style="top:50%; left:50%; transform:translateX(-50%) translateY(-50%) rotate(-90deg); white-space:nowrap;"
+                    x-text="entry.year"></span>
                 </div>
-                <!-- Expand chevron -->
-                <svg class="w-4 h-4 flex-shrink-0 mt-0.5 text-slate-400 transition-transform duration-200" :class="job.open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
+                <div class="flex-1"></div>
               </div>
 
-              <!-- Expanded details -->
-              <div x-show="job.open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="job-body border-t border-slate-100 dark:border-slate-700/50 px-4 pb-4 pt-3">
-                <!-- Company description -->
-                <p class="text-xs text-slate-500 dark:text-slate-400 italic mb-3" x-text="job.desc"></p>
-                <!-- Bullets -->
-                <ul class="space-y-1.5 mb-3">
-                  <template x-for="b in job.bullets" :key="b">
-                    <li class="flex gap-2 text-sm text-slate-600 dark:text-slate-300">
-                      <span class="text-blue-500 mt-0.5 flex-shrink-0 text-xs">▸</span>
-                      <span x-text="b"></span>
-                    </li>
-                  </template>
-                </ul>
-                <!-- Tech chips -->
-                <div class="flex flex-wrap gap-1.5">
-                  <template x-for="t in job.tech" :key="t">
-                    <span class="text-xs font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-md font-mono" x-text="t"></span>
-                  </template>
+              <!-- Job card row -->
+              <div x-show="entry._type === 'job'"
+                class="flex items-start gap-2 sm:gap-3 transition-all duration-300 pb-2"
+                :class="entry._jobRef && ((activeFocus !== 'all' && !entry._jobRef.tags.includes(activeFocus)) || (searchQuery && !matchesSearch(entry._jobRef))) ? 'opacity-35 saturate-0' : 'opacity-100'">
+
+                <!-- Timeline: year + dot + line -->
+                <div class="hidden sm:block relative flex-shrink-0 w-8 self-stretch">
+                  <div class="absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-700" style="transform:translateX(-50%)"></div>
+                  <span class="absolute text-[10px] font-mono font-semibold text-slate-400 dark:text-slate-500 leading-none"
+                    style="top:1.25rem; left:50%; transform:translateX(-50%) rotate(-90deg); white-space:nowrap;"
+                    x-text="entry._startYear"></span>
+                  <div class="absolute w-2.5 h-2.5 rounded-full z-10 ring-2 ring-slate-50 dark:ring-slate-900"
+                    style="top:0.6rem; left:50%; transform:translateX(-50%)"
+                    :style="entry._jobRef ? `background:${getTypeColor(entry._jobRef.type)}` : ''"></div>
                 </div>
-                <!-- Extra links -->
-                <div x-show="job.links.length > 1" class="flex flex-wrap gap-2 mt-3">
-                  <template x-for="lk in job.links" :key="lk.url">
-                    <a :href="lk.url" target="_blank" class="inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline">
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                      <span x-text="lk.label"></span>
-                    </a>
-                  </template>
-                </div>
-              </div>
-            </div>
+
+                <!-- Card -->
+                <template x-if="entry._jobRef">
+                  <div class="flex-1 min-w-0 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
+                    :style="activeFocus !== 'all' && entry._jobRef.tags.includes(activeFocus) ? `border-left: 3px solid ${getCurrentFocusColor()}` : ''">
+                  <!-- Collapsed row -->
+                  <div @click="entry._jobRef.open = !entry._jobRef.open" class="flex items-start gap-3 p-4 cursor-pointer select-none group">
+                    <div class="flex-1 min-w-0">
+                      <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                        <h3 class="font-semibold text-sm text-slate-900 dark:text-white leading-snug" x-text="entry._jobRef.role"></h3>
+                        <span class="text-xs px-1.5 py-0.5 rounded font-medium flex-shrink-0"
+                          :style="`background:${getTypeColor(entry._jobRef.type)}18; color:${getTypeColor(entry._jobRef.type)}`"
+                          x-text="entry._jobRef.type"></span>
+                        <span x-show="entry._jobRef.badge" class="text-xs text-amber-600 dark:text-amber-400 font-medium" x-text="entry._jobRef.badge"></span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <a :href="entry._jobRef.links[0].url" target="_blank" @click.stop class="font-semibold text-blue-600 dark:text-blue-400 hover:underline" x-text="entry._jobRef.company"></a>
+                        <span class="text-slate-300 dark:text-slate-600">·</span>
+                        <span class="font-mono text-slate-500 dark:text-slate-400" x-text="entry._jobRef.period"></span>
+                        <span class="text-slate-300 dark:text-slate-600">·</span>
+                        <span class="text-slate-500 dark:text-slate-400" x-text="entry._jobRef.location"></span>
+                      </div>
+                      <div class="flex flex-wrap gap-1 mt-1.5">
+                        <template x-for="tag in entry._jobRef.tags" :key="tag">
+                          <span class="text-xs px-1.5 py-0.5 rounded-full font-medium"
+                            :style="`background:${getFocusById(tag).color}15; color:${getFocusById(tag).color}`"
+                            x-text="getFocusById(tag).icon + ' ' + getFocusById(tag).label"></span>
+                        </template>
+                      </div>
+                    </div>
+                    <svg class="w-4 h-4 flex-shrink-0 mt-0.5 text-slate-400 transition-transform duration-200" :class="entry._jobRef.open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </div>
+                  <!-- Expanded details -->
+                  <div x-show="entry._jobRef.open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="job-body border-t border-slate-100 dark:border-slate-700/50 px-4 pb-4 pt-3">
+                    <p class="text-xs text-slate-500 dark:text-slate-400 italic mb-3" x-text="entry._jobRef.desc"></p>
+                    <ul class="space-y-1.5 mb-3">
+                      <template x-for="b in entry._jobRef.bullets" :key="b">
+                        <li class="flex gap-2 text-sm text-slate-600 dark:text-slate-300">
+                          <span class="text-blue-500 mt-0.5 flex-shrink-0 text-xs">▸</span>
+                          <span x-text="b"></span>
+                        </li>
+                      </template>
+                    </ul>
+                    <div class="flex flex-wrap gap-1.5">
+                      <template x-for="t in entry._jobRef.tech" :key="t">
+                        <span class="text-xs font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-md font-mono" x-text="t"></span>
+                      </template>
+                    </div>
+                    <div x-show="entry._jobRef.links.length > 1" class="flex flex-wrap gap-2 mt-3">
+                      <template x-for="lk in entry._jobRef.links" :key="lk.url">
+                        <a :href="lk.url" target="_blank" class="inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                          <span x-text="lk.label"></span>
+                        </a>
+                      </template>
+                    </div>
+                  </div>
+                  </div>
+                </template>
+
+              </div> <!-- /job row -->
+            </div> <!-- /entry wrapper -->
           </template>
         </div>
       </section>
@@ -399,7 +489,8 @@
         </div>
         <div class="space-y-3">
           <template x-for="edu in education" :key="edu.title">
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex gap-3">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex gap-3 transition-all duration-300"
+              :class="(activeFocus !== 'all' && !edu.tags.includes(activeFocus)) || (searchQuery && !matchesSearch(edu)) ? 'opacity-35 saturate-0' : 'opacity-100'">
               <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0" :style="`background:${edu.color}15`" x-text="edu.icon"></div>
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-start justify-between gap-2">
@@ -416,6 +507,13 @@
                     </li>
                   </template>
                 </ul>
+                <div class="flex flex-wrap gap-1 mt-2">
+                  <template x-for="tag in edu.tags" :key="tag">
+                    <span class="text-xs px-1.5 py-0.5 rounded-full font-medium"
+                      :style="`background:${getFocusById(tag).color}15; color:${getFocusById(tag).color}`"
+                      x-text="getFocusById(tag).icon + ' ' + getFocusById(tag).label"></span>
+                  </template>
+                </div>
               </div>
             </div>
           </template>
@@ -432,7 +530,8 @@
         <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Selected personal and professional projects. Photos & extended descriptions coming soon.</p>
         <div class="grid md:grid-cols-2 gap-4">
           <template x-for="proj in projects" :key="proj.title">
-            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all overflow-hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all overflow-hidden"
+              :class="(activeFocus !== 'all' && !proj.tags.includes(activeFocus)) || (searchQuery && !matchesSearch(proj)) ? 'opacity-35 saturate-0' : 'opacity-100'">
               <!-- Photo placeholder -->
               <div class="h-36 flex items-center justify-center text-4xl relative overflow-hidden"
                 :style="`background: linear-gradient(135deg, ${proj.color}25, ${proj.color}10)`">
@@ -527,6 +626,10 @@ function cvApp() {
     mobileMenu: false,
     activeSection: 'hero',
     activeFocus: 'all',
+    searchQuery: '',
+    jobDescOpen: false,
+    jobDesc: '',
+    jobKeywords: [],
 
     sections: [
       { id:'hero',       label:'Home',       icon:'🏠' },
@@ -540,37 +643,37 @@ function cvApp() {
 
     focuses: [
       { id:'all',        label:'All',            icon:'🌐', color:'#64748b',
-        subtitle:'Senior Software Engineer · 12+ Years',
-        heroTitle:'Senior Software Engineer · Embedded · Robotics · Full-Stack',
-        heroDesc:'12+ years across embedded firmware, robotics, industrial automation and full-stack development — UK and Greece. Patent holder. MSc Distinction.' },
+        subtitle:'Senior Engineer · 12+ Years',
+        heroTitle:'Embedded · Robotics · Automation · Electronics · Full-Stack',
+        heroDesc:'Senior Engineer · 12+ years delivering embedded firmware, robotics, industrial automation, electronics and full-stack systems across UK and Greece. Patent holder. MSc with Distinction.' },
       { id:'embedded',   label:'Embedded',        icon:'🔧', color:'#3b82f6',
         subtitle:'Senior Embedded Software Engineer',
         heroTitle:'Senior Embedded Software Engineer · C/C++ · RTOS · ARM',
         heroDesc:'Expert in bare-metal and RTOS firmware for ARM MCUs (STM32, Nordic, NXP, Kinetis, AVR, PIC). Bootloaders, CAN-Bus, hardware bring-up and safety-critical systems across IoT, satellite, automotive and industrial sectors.' },
-      { id:'robotics',   label:'Robotics',         icon:'🤖', color:'#8b5cf6',
-        subtitle:'Robotics & Automation Engineer',
-        heroTitle:'Robotics & Automation Engineer · ROS · Motion Control · PLC',
-        heroDesc:'Hands-on experience building and deploying autonomous robots (ROS-1/2), industrial PLC/SCADA systems (Beckhoff TwinCAT3, Siemens STEP-7), motion control firmware and real-world system integration.' },
-      { id:'vision',     label:'Machine Vision',   icon:'👁️', color:'#06b6d4',
-        subtitle:'Machine Vision & Python Engineer',
-        heroTitle:'Machine Vision Engineer · Python · OpenCV · Industrial Automation',
-        heroDesc:'Developed computer vision systems for industrial measurement and quality control. Custom image processing, geometry recognition, AI-assisted parameter training. Experience with cameras, LiDARs and sensor fusion.' },
-      { id:'fullstack',  label:'Full-Stack',        icon:'💻', color:'#10b981',
-        subtitle:'Full-Stack Developer (in training)',
-        heroTitle:'Full-Stack Developer · Java / Spring Boot · React · Angular',
-        heroDesc:'Transitioning embedded expertise into full-stack development via intensive bootcamp at AUEB. Building REST APIs, web UIs and database systems — backed by 12+ years of production systems experience.' },
+      { id:'automation', label:'Automation', icon:'🏭', color:'#f97316',
+        subtitle:'Industrial Automation & PLC Engineer',
+        heroTitle:'Industrial Automation Engineer · PLC · SCADA · Motion Control',
+        heroDesc:'Industrial automation experience with PLC/SCADA systems (Beckhoff TwinCAT3) and safety-critical motion control firmware. Real-world deployment in steel manufacturing and stage automation.' },
+      { id:'robotics',   label:'Robotics & Vision', icon:'🤖', color:'#8b5cf6',
+        subtitle:'Robotics, Automation & Machine Vision Engineer',
+        heroTitle:'Robotics & Machine Vision Engineer · ROS · OpenCV · PLC',
+        heroDesc:'Hands-on experience building autonomous robots (ROS-1/2), industrial PLC/SCADA systems (Beckhoff TwinCAT3, Siemens STEP-7) and computer vision systems for industrial measurement and quality control. Custom image processing, AI-assisted parameter training, sensor fusion.' },
       { id:'electronics',label:'Electronics',       icon:'⚡', color:'#f59e0b',
         subtitle:'Electronics & Firmware Engineer',
         heroTitle:'Electronics & Firmware Engineer · PCB · Hardware Bring-up · Sensors',
         heroDesc:'End-to-end hardware and firmware development: schematic design, PCB layout, component selection, bring-up, testing and production. Experience across power electronics, industrial instruments, audio and motor control.' },
+      { id:'fullstack',  label:'Full-Stack',        icon:'💻', color:'#10b981',
+        subtitle:'Full-Stack Developer (in training)',
+        heroTitle:'Full-Stack Developer · Java / Spring Boot · React · Angular',
+        heroDesc:'Transitioning embedded expertise into full-stack development via intensive bootcamp at AUEB. Building REST APIs, web UIs and database systems — backed by 12+ years of production systems experience.' },
     ],
 
     jobs: [
       { id:1, open:false,
         role:'Senior Software Engineer – Robotics Researcher',
-        company:'Robotico · TWI-Hellas / Essex Univ. IC',
+        company:'Robotico · THLabs · TWI-Hellas / Innovation Centre Essex Univiversity',
         companyShort:'Robotico', location:'Athens, GR', period:'Oct 2024 – Present', type:'Contract',
-        tags:['robotics','vision'], badge:'',
+        tags:['robotics','automation'], badge:'🏅 Patent',
         summary:'Robotics, machine vision & industrial automation for manufacturing SMEs',
         desc:'Robotics, machine vision and industrial automation custom solutions for industrial manufacturing SMEs — in collaboration with TWI Hellas (The Welding Institute) and Essex University Innovation Centre UK.',
         bullets:[
@@ -619,7 +722,7 @@ function cvApp() {
       { id:4, open:false,
         role:'Senior Embedded Software Engineer Consultant',
         company:'Steatite', companyShort:'Steatite', location:'UK (Remote, parallel)', period:'Jan 2021 – Jul 2022', type:'Contract (parallel)',
-        tags:['embedded','electronics'], badge:'',
+        tags:['embedded'], badge:'',
         summary:'Firmware for modular lithium BMS — industrial rugged battery systems',
         desc:'Industrial embedded computing and rugged lithium battery systems. Parallel 2nd contract role during COVID.',
         bullets:[
@@ -636,7 +739,7 @@ function cvApp() {
       { id:5, open:false,
         role:'Senior Embedded Software Engineer Consultant',
         company:'Packet Storm', companyShort:'Packet Storm', location:'UK (parallel)', period:'Oct 2020 – Dec 2020', type:'Contract (parallel)',
-        tags:['embedded','electronics'], badge:'',
+        tags:['embedded'], badge:'',
         summary:'Wearable health monitor — BLE, SpO₂, heart rate & body temperature',
         desc:'Embedded consultancy specialising in low-power and wireless devices. Parallel 2nd contract role during COVID.',
         bullets:[
@@ -651,7 +754,7 @@ function cvApp() {
       { id:6, open:false,
         role:'Embedded Software Engineer',
         company:'Phasor Solutions (Hanwha Group)', companyShort:'Phasor Solutions', location:'UK', period:'Apr 2018 – Nov 2019', type:'Permanent',
-        tags:['embedded','electronics'], badge:'',
+        tags:['embedded'], badge:'',
         summary:'Satellite antenna firmware — electronic beam steering for communications-on-the-move',
         desc:'Satellite antenna with electronic beam steering for communications-on-the-move (in-flight, over land and at sea). A very low-profile antenna enabling almost any vehicle surface to receive and send satellite signals. Acquired by Hanwha Group.',
         bullets:[
@@ -670,7 +773,7 @@ function cvApp() {
       { id:7, open:false,
         role:'Embedded Software Developer',
         company:'Kinesys', companyShort:'Kinesys', location:'UK', period:'Aug 2016 – Apr 2018', type:'Permanent',
-        tags:['embedded','electronics'], badge:'',
+        tags:['embedded','automation'], badge:'',
         summary:'Safety-critical motion control firmware for variable-speed chain hoists (stage automation)',
         desc:'Variable speed chain hoist motion control safety-critical systems for stage automation and live entertainment.',
         bullets:[
@@ -708,7 +811,7 @@ function cvApp() {
       { id:9, open:false,
         role:'Firmware Design Engineer',
         company:'General Engine Management Systems', companyShort:'GEMS', location:'UK', period:'Sep 2014 – Nov 2014', type:'Contract',
-        tags:['embedded','electronics'], badge:'',
+        tags:['embedded'], badge:'',
         summary:'Motorsport GPS telemetry & CAN Bus data acquisition over radio frequency',
         desc:'Motorsport location tracking and telemetry data acquisition devices over radio frequency.',
         bullets:[
@@ -771,73 +874,105 @@ function cvApp() {
     ],
 
     skillRows: [
-      { cat:'Languages', icon:'📝', tags:['embedded','robotics','vision','fullstack','electronics'], level:95, levelLabel:'Expert',
+      { cat:'Languages', icon:'📝', tags:['embedded','robotics','automation','fullstack','electronics'], level:95, levelLabel:'Expert',
         items:['C','C++','C#','Python','Java','JavaScript','TypeScript','Structured Text'] },
-      { cat:'Embedded', icon:'🔧', tags:['embedded'], level:95, levelLabel:'Expert',
+      { cat:'Embedded Systems', icon:'🔧', tags:['embedded'], level:95, levelLabel:'Expert',
         items:['ARM STM32','Nordic nRF','NXP / Freescale','Kinetis','PIC','AVR','FreeRTOS','Keil RTX','uTasker','Bare-Metal','RTOS','Bootloaders','Hardware Bring-up','Keil uVision','MPLAB-X','Platform-IO'] },
-      { cat:'Communications', icon:'📡', tags:['embedded','electronics'], level:90, levelLabel:'Expert',
+      { cat:'Communications', icon:'📡', tags:['embedded','electronics','automation'], level:90, levelLabel:'Expert',
         items:['CAN','CAN-Open','Modbus TCP/RTU','RS485','SPI','I2C','UART','USB','Ethernet','TCP/IP','BLE','GSM','GPS','RF'] },
-      { cat:'Robotics & Vision', icon:'🤖', tags:['robotics','vision'], level:80, levelLabel:'Advanced',
-        items:['ROS-1','ROS-2','OpenCV','Python / OpenCV','Sensor Integration','IMU','LiDAR','Cameras','Encoders','PIDs','Beckhoff TwinCAT3','Siemens STEP-7','Structured Text'] },
-      { cat:'Full-Stack', icon:'💻', tags:['fullstack'], level:55, levelLabel:'Growing',
-        items:['Java','Spring Boot','Spring Security','Hibernate / JPA','REST APIs','C# / .NET','ASP.NET Core','React','Angular','TypeScript','MySQL','PostgreSQL','MongoDB','Docker','Maven / Gradle'] },
+      { cat:'Robotics & Vision', icon:'🤖', tags:['robotics'], level:80, levelLabel:'Advanced',
+        items:['ROS-1','ROS-2','OpenCV','Python / OpenCV','Sensor Integration','IMU','LiDAR','Cameras','Encoders','PIDs'] },
+      { cat:'PLC & Automation', icon:'🏭', tags:['automation'], level:78, levelLabel:'Advanced',
+        items:['Beckhoff TwinCAT3','Siemens STEP-7','Structured Text','Motion Control','SCADA / HMI'] },
       { cat:'Electronics & HW', icon:'⚡', tags:['electronics'], level:85, levelLabel:'Advanced',
         items:['PCB Design','Schematic Capture','Hardware Bring-up','Power Electronics','Oscilloscopes','Logic Analysers','OrCAD','CubeMX','Soldering & Assembly'] },
-      { cat:'Tools & DevOps', icon:'🛠️', tags:['embedded','fullstack','robotics'], level:80, levelLabel:'Advanced',
+      { cat:'Full-Stack', icon:'💻', tags:['fullstack'], level:55, levelLabel:'Growing',
+        items:['Java','Spring Boot','Spring Security','Hibernate / JPA','REST APIs','C# / .NET','ASP.NET Core','React','Angular','TypeScript','MySQL','PostgreSQL','MongoDB','Docker','Maven / Gradle'] },
+      { cat:'Tools & DevOps', icon:'🛠️', tags:['embedded','fullstack','robotics','automation'], level:80, levelLabel:'Advanced',
         items:['Git / GitHub','VS Code','IntelliJ IDEA','Docker','CI/CD','Wireshark','Linux','Raspberry Pi','BeagleBone'] },
     ],
 
     education: [
       { title:'Coding Factory — Full-Stack Bootcamp', institution:'Athens University of Economics and Business (AUEB)',
         url:'https://codingfactory.aueb.gr', period:'Oct 2025 – Jul 2026', icon:'🖥️', color:'#10b981',
+        tags:['fullstack'],
         bullets:['Java (Spring Boot, Security, Hibernate/JPA) · C# (.NET, ASP.NET, EF) · Python (FastAPI, Django, ML/AI)','React (Hooks, Router) · Angular (Material, Reactive Forms) · TypeScript · JavaScript','SQL (MySQL, PostgreSQL) · NoSQL (MongoDB) · REST APIs · Docker · CI/CD · Agile/Scrum'] },
       { title:'MSc Automation & Control Engineering — Distinction', institution:'Edinburgh Napier University, UK',
         url:'https://www.napier.ac.uk/courses/msc-automation-and-control-postgraduate-fulltime', period:'2013 – 2014', icon:'🎓', color:'#3b82f6',
+        tags:['embedded','automation','robotics'],
         bullets:['Distinction marks achieved in all modules','Relevant: AVR/PIC microcontrollers, Siemens STEP-7 WINcc PLC/SCADA, Simulink, LabVIEW','Final project: Embedded HMI for Industrial Battery Chargers (Norco Group)'] },
-      { title:'BEng Electronics Engineering (2:1)', institution:'Higher Technological Educational Institute of Athens',
+      { title:'BEng Electronics Engineering', institution:'Higher Technological Educational Institute of Athens',
         url:'https://www.uniwa.gr/spoydes/scholes-kai-tmimata/feng/eee', period:'2005 – 2011', icon:'⚡', color:'#f59e0b',
+        tags:['electronics','embedded','automation'],
         bullets:['Relevant: AVR microcontrollers, Siemens PLCs, Matlab, Simulink, LabVIEW','Final project: Design & Development of a CNC Mill (Distinction — 100%)','Army Service 2009–2010 (parallel) — Army Telecommunications Department'] },
     ],
 
     projects: [
-      // ── Robotico
-      { title:'Automated Wire Feeder Machine', badge:'Robotico · 2024–Present',
+      // ── 2026
+      { title:'KostaBank — Banking Web App', badge:'Coding Factory · 2026',
+        emoji:'🏦', color:'#3b82f6',
+        desc:'Full-stack banking application with account management, transfers, loan calculator, virtual card, S&P 500 live chart and transaction history.',
+        tech:['Java','Spring Boot','Spring Security','JavaScript','Tailwind CSS','Chart.js'], tags:['fullstack'] },
+      // ── 2024–Present
+      { title:'Automated Wire Feeder Machine', badge:'🏅 Patent · Robotico · 2024–Present',
         emoji:'🏭', color:'#10b981',
         desc:'Industrial automation for the steel industry — real-time wire length calculation and precise placement between metal tubes during production. PLC/SCADA control with Python machine vision.',
-        tech:['Python','Beckhoff TwinCAT3','Structured Text','PySide6 / Qt','GitHub'], tags:['robotics','vision'] },
+        tech:['Python','Beckhoff TwinCAT3','Structured Text','PySide6 / Qt','GitHub'], tags:['robotics','automation'] },
       { title:'Quality Control Vision Machine', badge:'Robotico · 2024–Present',
         emoji:'📐', color:'#06b6d4',
         desc:'Production monitoring and quality control system for metal sheet dimensional measurements in the steel industry. Real-time vision-based inspection integrated into production lines.',
-        tech:['Python','OpenCV','PySide6 / Qt','VS Code'], tags:['vision','robotics'] },
-      { title:'AI Battery Detection System', badge:'Robotico · Research',
+        tech:['Python','OpenCV','PySide6 / Qt','VS Code'], tags:['robotics','automation'] },
+      { title:'AI Battery Detection System', badge:'Robotico · Research · 2024',
         emoji:'♻️', color:'#8b5cf6',
         desc:'Research project for waste management improvement — AI-powered battery detection from x-ray detector data, combined with pick-and-place robots for automated sorting.',
-        tech:['Python','OpenCV','AI / ML','ROS-1','Pick-and-Place Robots'], tags:['vision','robotics'] },
-      // ── Dexory
+        tech:['Python','OpenCV','AI / ML','ROS-1','Pick-and-Place Robots'], tags:['robotics'] },
+      // ── 2023
       { title:'Autonomous Warehouse Robot', badge:'Dexory · 2023',
         emoji:'🤖', color:'#8b5cf6',
         desc:'Firmware and software for autonomous stock-scanning warehouse robots with real-time path planning. Designed custom CAN-Open protocol for commands & telemetry, integrated OTA bootloader.',
         tech:['STM32','C','FreeRTOS','CAN-Open','Feaser Bootloader','ROS-1/2','Platform-IO'], tags:['robotics','embedded'] },
-      // ── Packet Storm
+      // ── 2021–2022
+      { title:'Modular Lithium Battery Management System', badge:'Steatite · 2021–2022',
+        emoji:'🔋', color:'#3b82f6',
+        desc:'Bare-metal firmware for a modular lithium BMS for industrial rugged applications. CAN Bus communication between battery modules, hardware bring-up, system testing and OTA firmware updates via Feaser Open Bootloader.',
+        tech:['AVR','C (Bare-Metal)','CAN Bus','Feaser Bootloader','Hardware Bring-up'], tags:['embedded','electronics'] },
+      // ── 2020
       { title:'Wearable Health Monitor', badge:'Packet Storm · 2020',
         emoji:'💓', color:'#ec4899',
         desc:'BLE wearable device monitoring body temperature, blood oxygen saturation (SpO₂) and heart rate. Full hardware bring-up, sensor integration and wireless communications on Nordic ARM.',
         tech:['Nordic nRF','C (Bare-Metal)','BLE','Sensors','Hardware Bring-up'], tags:['embedded','electronics'] },
-      // ── Phasor Solutions
+      // ── 2018–2024
+      { title:'bPower-xx Solar Home Systems', badge:'Bboxx · 2018–2024',
+        emoji:'☀️', color:'#f59e0b',
+        desc:'Firmware for Bboxx\'s solar home system product range — IoT-connected off-grid solar energy devices deployed across Africa and Asia. End-to-end embedded development from hardware bring-up to production-ready units with GSM remote monitoring.',
+        tech:['ARM STM32','C','Keil RTX RTOS','Bare-Metal C','GSM / IoT','Keil uVision'], tags:['embedded'] },
+      { title:'Gas Pay-As-You-Go Systems', badge:'Bboxx · 2018–2024',
+        emoji:'🔥', color:'#ef4444',
+        desc:'Firmware for Bboxx\'s pay-as-you-go gas cooking product range — IoT-enabled smart gas meters and dispensing systems for off-grid households. Metered gas access with remote top-up and usage monitoring over GSM.',
+        tech:['ARM STM32','C','Keil RTX RTOS','GSM / IoT','Bare-Metal C'], tags:['embedded'] },
+      { title:'Production Test Jigs & Automated Test Systems', badge:'Bboxx · 2018–2024',
+        emoji:'🔩', color:'#64748b',
+        desc:'Designed and built automated PCB test systems and production test jigs for quality control of all Bboxx hardware products during manufacturing. Python scripts on Linux / Raspberry Pi driving GPIO, serial and power measurement.',
+        tech:['Python','Linux','Raspberry Pi','GPIO','Hardware Testing'], tags:['embedded','electronics'] },
+      // ── 2018–2019
       { title:'Satellite Antenna System (Phasor)', badge:'Phasor Solutions · 2018–2019',
         emoji:'📡', color:'#3b82f6',
         desc:'Firmware for the main controller, microwave carrier signal generator and PSU boards of a low-profile electronically beam-steered satellite antenna for communications-on-the-move (in-flight, land, sea).',
         tech:['STM32','C','Keil RTX RTOS','PIC8','Ethernet','CAN Bus','Custom Bootloader','MPLAB-X'], tags:['embedded','electronics'] },
-      // ── Kinesys
+      // ── 2016–2018
       { title:'Apex Chain Hoist Control System', badge:'Kinesys · 2016–2018',
         emoji:'🎭', color:'#f59e0b',
         desc:'Safety-critical variable-speed chain hoist motion control for stage automation and live entertainment. Real-time control logic, data logging, custom firmware transfer protocol and full safety compliance.',
-        tech:['ARM Kinetis','C','uTasker RTOS','Modbus TCP/RTU','RS485','SD Card','Flash FS'], tags:['embedded','electronics'] },
-      // ── Stanhope Seta
+        tech:['ARM Kinetis','C','uTasker RTOS','Modbus TCP/RTU','RS485','SD Card','Flash FS'], tags:['embedded','automation'] },
+      { title:'DigiHoist Digital Control System', badge:'Kinesys · 2016–2018',
+        emoji:'🎪', color:'#f59e0b',
+        desc:'Digital hoist control system for professional rigging and stage automation. Precision digital variable-speed control with real-time diagnostics, safety monitoring and communications.',
+        tech:['ARM Kinetis','C','uTasker RTOS','Modbus TCP/RTU','RS485'], tags:['embedded','automation'] },
+      // ── 2014–2016
       { title:'Centrifuge Tube Reader', badge:'🏅 Patent GB1603432.4',
         emoji:'🔬', color:'#06b6d4',
         desc:'Invented and developed an embedded instrument measuring liquid/solid volume in centrifuge tubes via image processing. Custom AI algorithms for geometry recognition. Patent GB1603432.4.',
-        tech:['C++','Python','OpenCV','Qt Creator','Raspberry Pi','Linux','PIC'], tags:['vision','electronics','embedded'] },
+        tech:['C++','Python','OpenCV','Qt Creator','Raspberry Pi','Linux','PIC'], tags:['robotics','electronics','embedded'] },
       { title:'Centrifuge Data Logger', badge:'Stanhope Seta · 2014–2016',
         emoji:'📊', color:'#06b6d4',
         desc:'Miniature data logger designed to attach to volumetric tubes inside a centrifuge — recording high forces and high temperatures during operation and transferring data to the Tube Reader for display.',
@@ -845,31 +980,31 @@ function cvApp() {
       { title:'Colour of Grease Instrument', badge:'Stanhope Seta · 2014–2016',
         emoji:'🎨', color:'#10b981',
         desc:'Optical instrument measuring colour difference between grease samples and displaying results on chromaticity diagrams of various colour systems. Used in oil & gas product quality testing.',
-        tech:['C++','OpenCV','Qt Creator','Python','Raspberry Pi','Optical Design'], tags:['vision','electronics'] },
-      // ── GEMS
+        tech:['C++','OpenCV','Qt Creator','Python','Raspberry Pi','Optical Design'], tags:['robotics','electronics'] },
+      // ── 2014
       { title:'Motorsport GPS Telemetry System', badge:'GEMS · 2014',
         emoji:'🏎️', color:'#ef4444',
         desc:'Transmitter module for racing cars reading GPS over serial and broadcasting CAN Bus data via RF. Receiver module receiving RF, decoding CAN Bus data and feeding a PC GUI for display and logging.',
         tech:['ARM Freescale','C (Bare-Metal)','Assembly','CAN Bus','GPS','RF','OrCAD'], tags:['embedded','electronics'] },
-      // ── Norco
-      { title:'Industrial Battery Charger HMI', badge:'MSc Final Project',
+      // ── 2013–2014
+      { title:'Industrial Battery Charger HMI', badge:'MSc Final Project · 2013–2014',
         emoji:'🖥️', color:'#8b5cf6',
         desc:'C# .NET Server/Client application controlling 1kW thyristor industrial battery chargers. Cross-compiled for ARM Windows Embedded CE touch panel, Windows PC executable and HTML/JS web interface via CAN Bus.',
         tech:['C#','.NET','Windows CE','ARM (cross-compile)','HTML/CSS/JS','CAN Bus','Visual Studio'], tags:['electronics','fullstack'] },
-      // ── HTR
+      // ── 2011
       { title:'Four-legged Autonomous Robot', badge:'HTR Placement · 2011',
         emoji:'🦾', color:'#8b5cf6',
         desc:'Developed and assembled a four-legged autonomous robot platform for kinematics algorithm research. Integrated sensors and actuators, implemented control algorithms, performed calibration and testing.',
         tech:['Electronics','Robotics','Sensors & Actuators','Kinematics','PCB Assembly'], tags:['robotics','electronics'] },
-      // ── Personal
-      { title:'CNC Mill', badge:'BEng Final — 100%',
+      { title:'CNC Mill', badge:'BEng Final — 100% · 2011',
         emoji:'⚙️', color:'#f59e0b',
         desc:'Full hardware and embedded software for a CNC mill. 3D CAD coordinates extracted by PC software and sent via parallel port to a microcontroller driving stepper motors via a custom motor driver circuit.',
         tech:['Embedded C','Stepper Motors','PIC','MPLAB-X','CAD'], tags:['embedded','electronics'] },
-      { title:'KostaBank — Banking Web App', badge:'Coding Factory · 2026',
-        emoji:'🏦', color:'#3b82f6',
-        desc:'Full-stack banking application with account management, transfers, loan calculator, virtual card, S&P 500 live chart and transaction history.',
-        tech:['Java','Spring Boot','Spring Security','JavaScript','Tailwind CSS','Chart.js'], tags:['fullstack'] },
+      // ── 2008–2010
+      { title:'Solid-State Guitar Amplifier & Effects', badge:'ANS Audio · 2008–2010',
+        emoji:'🎸', color:'#8b5cf6',
+        desc:'Designed and built a solid-state electric guitar amplifier from scratch. Assisted in vacuum tube amplifier and guitar effects pedal design, and developed an AVR microcontroller-driven automated transformer winding machine.',
+        tech:['Analog Electronics','AVR','PCB Design','PCB Assembly','Audio Engineering','Tube Circuits'], tags:['electronics'] },
     ],
 
     // ── Helpers ──
@@ -888,6 +1023,77 @@ function cvApp() {
     getRelevantCount() {
       if (this.activeFocus === 'all') return this.jobs.length;
       return this.jobs.filter(j => j.tags.includes(this.activeFocus)).length;
+    },
+    extractJobKeywords() {
+      const text = this.jobDesc.toLowerCase();
+      if (!text.trim()) { this.jobKeywords = []; return; }
+
+      // Build master list of all known terms from CV
+      const allTerms = new Set();
+      for (const job of this.jobs) {
+        (job.tech || []).forEach(t => allTerms.add(t));
+      }
+      for (const row of this.skillRows) {
+        (row.items || []).forEach(t => allTerms.add(t));
+      }
+      for (const proj of this.projects) {
+        (proj.tech || []).forEach(t => allTerms.add(t));
+      }
+
+      // Match terms that appear in the job description
+      const found = [];
+      for (const term of allTerms) {
+        const tl = term.toLowerCase();
+        // word-boundary aware match
+        const escaped = tl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp('(?<![a-z])' + escaped + '(?![a-z])', 'i');
+        if (re.test(text)) found.push(term);
+      }
+
+      // Sort by length desc (more specific terms first)
+      found.sort((a, b) => b.length - a.length);
+      this.jobKeywords = found.slice(0, 20);
+    },
+    matchesSearch(item) {
+      const q = this.searchQuery.trim().toLowerCase();
+      if (!q) return true;
+      const tech = (item.tech || []).concat(item.items || []);
+      if (q.length <= 2) {
+        const shortFields = tech.concat([item.degree, item.title].filter(Boolean));
+        return shortFields.some(f => {
+          if (!f) return false;
+          const tokens = f.toLowerCase().split(/[\s\/,\-&]+/);
+          return tokens.some(t => t === q || (t.startsWith(q) && !/[a-z]/.test(t[q.length] || '')));
+        });
+      }
+      const fields = [
+        item.role, item.company, item.title, item.degree, item.school, item.name,
+        ...tech,
+        ...(item.tags || []),
+        ...(item.bullets || []),
+        item.desc, item.summary, item.body,
+      ];
+      return fields.some(f => f && f.toLowerCase().includes(q));
+    },
+    getTimelineEntries() {
+      const sorted = [...this.jobs].sort((a, b) => {
+        const ya = parseInt(a.period.match(/\d{4}/)?.[0]) || 0;
+        const yb = parseInt(b.period.match(/\d{4}/)?.[0]) || 0;
+        return yb - ya;
+      });
+      const entries = [];
+      let prevYear = null;
+      for (const job of sorted) {
+        const year = parseInt(job.period.match(/\d{4}/)?.[0]) || 0;
+        if (prevYear !== null) {
+          for (let y = prevYear - 1; y > year; y--) {
+            entries.push({ _type: 'yearMarker', year: y });
+          }
+        }
+        entries.push({ _type: 'job', _startYear: year, _jobRef: job });
+        prevYear = year;
+      }
+      return entries;
     },
     getFilteredSkills() {
       return this.skillRows;
