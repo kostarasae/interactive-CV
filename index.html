@@ -3,38 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Konstantinos Stamatakis — CV</title>
+  <title>Konstantinos Stamatakis — Senior Embedded Software Engineer</title>
+
+  <!-- ═══ SOCIAL PREVIEW (was missing — LinkedIn/WhatsApp showed a blank grey card) ═══ -->
+  <meta name="description" content="Senior Embedded Software Engineer — 12 years of production firmware across the UK and Greece. C/C++ on ARM, RTOS, bootloaders, CAN, EN 61508 SIL 3. British and Greek citizen.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Konstantinos Stamatakis — Senior Embedded Software Engineer">
+  <meta property="og:description" content="12 years of production firmware: C/C++ on ARM Cortex-M, RTOS and bare-metal, bootloaders and OTA, CAN/CAN-Open, EN 61508 SIL 3. IoT firmware on 500,000+ deployed units. MSc Distinction. UK patent holder.">
+  <meta property="og:url" content="https://kostarasae.github.io/interactive-CV/">
+  <meta property="og:image" content="https://kostarasae.github.io/interactive-CV/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Konstantinos Stamatakis — Senior Embedded Software Engineer">
+  <meta name="twitter:description" content="12 years of production firmware. C/C++ · ARM · RTOS · CAN · SIL 3. British and Greek citizen.">
+  <meta name="twitter:image" content="https://kostarasae.github.io/interactive-CV/preview.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter','sans-serif'], mono: ["'JetBrains Mono'",'monospace'] },
-          animation: { 'fade-up': 'fadeUp 0.6s ease forwards' },
-          keyframes: { fadeUp: { '0%': { opacity:'0', transform:'translateY(20px)' }, '100%': { opacity:'1', transform:'translateY(0)' } } },
-        },
-      },
+      theme: { extend: {
+        fontFamily: { sans: ['Inter','sans-serif'], mono: ["'JetBrains Mono'",'monospace'] },
+      } },
     }
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <style>
     html { scroll-behavior: smooth; }
     ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 3px; }
     .scrollbar-hide::-webkit-scrollbar { display: none; }
     .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-    ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 3px; }
     .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s ease,transform .6s ease; }
     .reveal.visible { opacity:1; transform:none; }
-    .job-enter { animation: fadeUp .3s ease forwards; }
-    .timeline-dot::before {
-      content:''; position:absolute; left:-28px; top:8px;
-      width:10px; height:10px; border-radius:50%;
-      background:#3b82f6; border:2px solid white; box-shadow:0 0 0 2px #3b82f6;
-    }
-    .dark .timeline-dot::before { border-color:#1e293b; }
     @media print {
       #sidebar, #mobile-nav, #focus-bar, .no-print { display:none !important; }
       #main { margin-left:0 !important; }
@@ -68,7 +70,7 @@
       <li><a :href="'#'+s.id" @click="mobileMenu=false" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-medium transition-colors"><span x-text="s.icon"></span><span x-text="s.label"></span></a></li>
     </template>
   </ul>
-  <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2 px-1">CV Focus</p>
+  <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2 px-1">View</p>
   <div class="flex flex-wrap gap-2">
     <template x-for="f in focuses" :key="f.id">
       <button @click="activeFocus=f.id; mobileMenu=false"
@@ -80,25 +82,22 @@
   </div>
 </nav>
 
-<!-- ═══ LAYOUT ═══ -->
 <div class="flex min-h-screen">
 
   <!-- ═══ SIDEBAR ═══ -->
   <aside id="sidebar" class="hidden lg:flex flex-col w-64 fixed top-0 left-0 h-screen bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 z-30 no-print overflow-y-auto">
-
-    <!-- Profile -->
     <div class="p-5 border-b border-slate-200 dark:border-slate-700">
       <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-xl font-bold mb-3 shadow-lg">KS</div>
       <h1 class="font-bold text-base leading-tight text-slate-900 dark:text-white">Konstantinos Stamatakis</h1>
       <p class="text-xs text-blue-600 dark:text-blue-400 font-medium mt-0.5" x-text="getCurrentFocus().subtitle"></p>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Athens, Greece 🇬🇷 · London, UK 🇬🇧</p>
+      <!-- FIX: was "Athens, Greece · London, UK" — you don't live in London -->
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Athens, Greece · UK contract in place</p>
       <div class="mt-2.5 inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-medium px-2 py-0.5 rounded-full">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
         Open to opportunities
       </div>
     </div>
 
-    <!-- Navigation -->
     <nav class="p-3 border-b border-slate-200 dark:border-slate-700">
       <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 px-2">Navigate</p>
       <ul class="space-y-0.5">
@@ -107,17 +106,15 @@
             <a :href="'#'+s.id"
                :class="activeSection===s.id ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-semibold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50'"
                class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-all duration-200">
-              <span x-text="s.icon" class="w-4 text-center"></span>
-              <span x-text="s.label"></span>
+              <span x-text="s.icon" class="w-4 text-center"></span><span x-text="s.label"></span>
             </a>
           </li>
         </template>
       </ul>
     </nav>
 
-    <!-- CV Focus selector -->
     <div class="p-3 border-b border-slate-200 dark:border-slate-700">
-      <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 px-2">CV Focus</p>
+      <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 px-2">View</p>
       <div class="space-y-0.5">
         <template x-for="f in focuses" :key="f.id">
           <button @click="activeFocus = f.id"
@@ -131,7 +128,6 @@
       </div>
     </div>
 
-    <!-- Social + Actions -->
     <div class="p-3 mt-auto">
       <div class="space-y-0.5">
         <a href="https://linkedin.com/in/konstantinos-stamatakis-2b958985" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
@@ -141,6 +137,9 @@
         <a href="https://github.com/kostarasae" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
           <svg class="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
           GitHub
+        </a>
+        <a href="https://bankapp-3cwp.onrender.com" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
+          <span class="w-3.5 flex-shrink-0 text-center">🏦</span> KostaBank (live)
         </a>
         <a href="mailto:kstam@mail.com" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
           <svg class="w-3.5 h-3.5 flex-shrink-0 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
@@ -171,7 +170,7 @@
           <div class="relative">
             <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white/90 text-xs font-medium px-3 py-1.5 rounded-full mb-5 border border-white/20">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Open to new opportunities
+              Open to opportunities
             </div>
             <h1 class="text-3xl md:text-4xl font-bold leading-tight mb-2">Konstantinos Stamatakis</h1>
             <p class="text-lg text-white/80 font-medium mb-4" x-text="getCurrentFocus().heroTitle"></p>
@@ -187,25 +186,41 @@
             </div>
           </div>
         </div>
-        <!-- Stats -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 text-center border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">12+</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Years commercial experience</div>
+        <!-- Stats — smaller and quieter; 8 cards in two rows -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+          <div class="bg-white dark:bg-slate-800/60 rounded-xl px-3 py-2.5 text-center border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-lg font-semibold text-blue-600 dark:text-blue-400 leading-none">12+</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-tight">Years commercial<br>experience</div>
           </div>
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 text-center border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">11+</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Companies</div>
+          <div class="bg-white dark:bg-slate-800/60 rounded-xl px-3 py-2.5 text-center border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-lg font-semibold text-blue-600 dark:text-blue-400 leading-none">12</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-tight">Companies</div>
           </div>
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 text-center border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">21+</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Projects</div>
+          <div class="bg-white dark:bg-slate-800/60 rounded-xl px-3 py-2.5 text-center border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-lg font-semibold text-blue-600 dark:text-blue-400 leading-none">21+</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-tight">Projects</div>
           </div>
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 text-center border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="text-xl">🏅</div>
-            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-0.5">Patent Holder</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tube Reader</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Wire Feeder</div>
+          <div class="bg-white dark:bg-slate-800/60 rounded-xl px-3 py-2.5 text-center border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">🏅 Patented Work</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-tight">Centrifuge Tube Reader<br>Automated Wire Feeder</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
+          <div class="bg-white dark:bg-slate-800/60 rounded-xl px-3 py-2.5 text-center border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-lg font-semibold text-blue-600 dark:text-blue-400 leading-none">500k+</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-tight">Units running<br>my firmware</div>
+          </div>
+          <div class="bg-white dark:bg-slate-800/60 rounded-xl px-3 py-2.5 text-center border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-lg font-semibold text-blue-600 dark:text-blue-400 leading-none">SIL 3</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-tight">EN 61508<br>certified work</div>
+          </div>
+          <div class="bg-white dark:bg-slate-800/60 rounded-xl px-3 py-2.5 text-center border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-lg font-semibold text-blue-600 dark:text-blue-400 leading-none">~5 yrs</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-tight">CAN / CAN-Open<br>five employers</div>
+          </div>
+          <div class="bg-white dark:bg-slate-800/60 rounded-xl px-3 py-2.5 text-center border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">🎓 MSc Distinction</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-tight">All modules<br>Edinburgh Napier</div>
           </div>
         </div>
       </section>
@@ -219,19 +234,24 @@
         </div>
         <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Software Engineer with <strong class="text-slate-800 dark:text-slate-100">12+ years of professional experience</strong> in embedded systems, firmware development and electronics design across the UK and Greece — spanning IoT, robotics, industrial automation, solar energy, satellite communications, oil & gas, motorsport and medical electronics.
+            Software engineer with <strong class="text-slate-800 dark:text-slate-100">12 years of production firmware</strong> across the UK and Greece — safety-critical motion control, satellite communications, battery management, laboratory instrumentation, IoT energy systems, warehouse robotics and industrial automation.
           </p>
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Expert in <strong class="text-slate-800 dark:text-slate-100">C/C++, RTOS architectures and bootloader design</strong> for ARM-based microcontrollers. Experience in computer vision (OpenCV/Python) and industrial automation (Beckhoff TwinCAT3, Siemens STEP-7). Currently expanding into <strong class="text-slate-800 dark:text-slate-100">full-stack development</strong> through the Coding Factory bootcamp at AUEB — adding Java/Spring Boot, React and Angular to a deep low-level foundation.
+            Deep <strong class="text-slate-800 dark:text-slate-100">C and C++ on ARM Cortex-M</strong> (STM32, Nordic nRF, NXP/Freescale Kinetis), plus PIC and AVR, across bare-metal and RTOS architectures. Bootloader design and over-the-air update, hardware bring-up from datasheet to driver, and low-level integration over CAN, CAN-Open, Modbus, SPI, I²C and Ethernet. Firmware certified to <strong class="text-slate-800 dark:text-slate-100">EN 61508 SIL 3</strong> for machinery moving loads above people, and firmware running on a fleet that grew past <strong class="text-slate-800 dark:text-slate-100">500,000 deployed units</strong>.
+          </p>
+          <!-- FIX: was "Currently expanding into full-stack" — apologetic. Now stated as done. -->
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Completed the <strong class="text-slate-800 dark:text-slate-100">Coding Factory full-stack programme at AUEB</strong> and shipped two applications, one deployed and live — Java/Spring Boot, C#/.NET, Python/FastAPI, React, Angular. The interesting problems increasingly sit between the device and the cloud, and I wanted to work at both ends.
           </p>
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Holds an <strong class="text-slate-800 dark:text-slate-100">MSc in Automation & Control Engineering (Distinction, all modules)</strong> from Edinburgh Napier University and is inventor of <strong class="text-slate-800 dark:text-slate-100">Patent GB1603432.4</strong> — an embedded measurement instrument developed at Stanhope Seta Ltd.
+            <strong class="text-slate-800 dark:text-slate-100">MSc in Automation &amp; Control Engineering (Distinction, all modules)</strong> from Edinburgh Napier University — taught and examined in English. Named inventor on <strong class="text-slate-800 dark:text-slate-100">UK Patent GB1603432.4</strong>, an embedded optical measurement instrument developed at Stanhope Seta.
           </p>
           <div class="flex flex-wrap gap-2 pt-1">
             <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">📍 Athens, Greece</span>
-            <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">🇬🇷 🇬🇧 Dual Citizenship</span>
-            <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">💬 Greek (native) · English (proficient)</span>
-            <span class="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 px-2.5 py-1 rounded-lg font-medium">✅ Remote · Hybrid</span>
+            <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">🇬🇷 🇬🇧 Dual citizenship — UK &amp; EU right to work</span>
+            <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">💬 Greek (native) · English (full professional)</span>
+            <!-- FIX: was "✅ Remote · Hybrid" — Greek employers read that negatively -->
+            <span class="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 px-2.5 py-1 rounded-lg font-medium">✅ Contract or permanent</span>
           </div>
         </div>
       </section>
@@ -244,16 +264,14 @@
           <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
         </div>
 
-        <!-- Focus filter bar (inline, above experience list) -->
         <div id="focus-bar" class="mb-5 bg-white dark:bg-slate-800 rounded-2xl p-3 border border-slate-200 dark:border-slate-700 shadow-sm no-print">
-          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5 px-1">Tailor view by focus area:</p>
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5 px-1">Tailor view:</p>
           <div class="flex gap-1.5 overflow-x-auto scrollbar-hide">
             <template x-for="f in focuses" :key="f.id">
               <button @click="activeFocus = f.id"
                 :style="activeFocus===f.id ? `background:${f.color}18; border-color:${f.color}; color:${f.color}` : ''"
                 class="flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all flex-shrink-0 whitespace-nowrap">
-                <span x-text="f.icon"></span>
-                <span x-text="f.label"></span>
+                <span x-text="f.icon"></span><span x-text="f.label"></span>
                 <span x-show="activeFocus===f.id" class="ml-0.5 text-[10px] font-bold">✓</span>
               </button>
             </template>
@@ -261,166 +279,102 @@
           <p x-show="activeFocus !== 'all'" class="text-xs text-slate-400 dark:text-slate-500 mt-2 px-1">
             Showing <span class="font-semibold" x-text="getRelevantCount() + ' of ' + jobs.length + ' roles'"></span> · <button @click="activeFocus='all'" class="underline hover:text-blue-500 transition-colors">Show all</button>
           </p>
-          <!-- Skill search -->
+
           <div class="mt-2.5 relative">
             <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
-            <input
-              type="text"
-              x-model="searchQuery"
-              placeholder="Search skill, tech or keyword…"
-              class="w-full pl-8 pr-8 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400/50 transition-all"
-            />
-            <button x-show="searchQuery" @click="searchQuery=''" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+            <input type="text" x-model="searchQuery" placeholder="Search skill, tech or keyword…"
+              class="w-full pl-8 pr-8 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400/50 transition-all"/>
+            <button x-show="searchQuery" @click="searchQuery=''" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
-          <p x-show="searchQuery" class="text-xs text-slate-400 dark:text-slate-500 mt-1.5 px-1">
-            Matching <span class="font-semibold text-blue-500" x-text="'«' + searchQuery + '»'"></span> across experience, education &amp; projects
-          </p>
 
-          <!-- Job description tailoring -->
           <div class="mt-2.5 border-t border-slate-100 dark:border-slate-700/50 pt-2.5">
-            <button @click="jobDescOpen = !jobDescOpen"
-              class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-colors w-full text-left">
+            <button @click="jobDescOpen = !jobDescOpen" class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-colors w-full text-left">
               <svg class="w-3 h-3 transition-transform" :class="jobDescOpen ? 'rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              <span>🎯 Tailor to a job description</span>
+              <span>🎯 Match against a job description</span>
             </button>
             <div x-show="jobDescOpen" x-transition class="mt-2">
-              <textarea
-                x-model="jobDesc"
-                placeholder="Paste the job description here…"
-                rows="4"
-                class="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 placeholder-slate-400 p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-400/50 resize-none transition-all"
-              ></textarea>
+              <textarea x-model="jobDesc" placeholder="Paste the job description here…" rows="4"
+                class="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 placeholder-slate-400 p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-400/50 resize-none transition-all"></textarea>
               <div class="flex items-center gap-2 mt-1.5">
-                <button @click="extractJobKeywords()"
-                  class="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 text-white transition-colors">
-                  Extract Keywords
-                </button>
-                <button x-show="jobKeywords.length" @click="jobKeywords=[]; jobDesc=''; searchQuery=''"
-                  class="text-[11px] text-slate-400 hover:text-slate-600 transition-colors">
-                  Clear
-                </button>
+                <button @click="extractJobKeywords()" class="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 text-white transition-colors">Extract Keywords</button>
+                <button x-show="jobKeywords.length" @click="jobKeywords=[]; jobDesc=''; searchQuery=''" class="text-[11px] text-slate-400 hover:text-slate-600 transition-colors">Clear</button>
               </div>
-              <!-- Matched keywords -->
               <div x-show="jobKeywords.length" class="mt-2.5">
-                <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Found in your CV — click to highlight:</p>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Found in this CV — click to highlight:</p>
                 <div class="flex flex-wrap gap-1.5">
                   <template x-for="kw in jobKeywords" :key="kw">
                     <button @click="searchQuery = (searchQuery === kw ? '' : kw)"
                       class="text-[11px] font-medium px-2 py-0.5 rounded-full border transition-all"
-                      :class="searchQuery === kw
-                        ? 'bg-blue-500 border-blue-500 text-white'
-                        : 'border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-blue-400'">
+                      :class="searchQuery === kw ? 'bg-blue-500 border-blue-500 text-white' : 'border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-blue-400'">
                       <span x-text="kw"></span>
                     </button>
                   </template>
                 </div>
-                <p class="text-[10px] text-slate-400 mt-1.5" x-text="jobKeywords.length + ' skills matched from job description'"></p>
+                <p class="text-[10px] text-slate-400 mt-1.5" x-text="jobKeywords.length + ' skills matched'"></p>
               </div>
-              <p x-show="jobDesc.trim() && jobKeywords.length === 0" class="text-[11px] text-slate-400 mt-1.5">
-                No matching skills found — try a different description.
-              </p>
+              <p x-show="jobDesc.trim() && jobKeywords.length === 0" class="text-[11px] text-slate-400 mt-1.5">No matching skills found.</p>
             </div>
           </div>
         </div>
 
-        <!-- Job accordion list -->
-        <div class="space-y-0">
-          <template x-for="entry in getTimelineEntries()" :key="entry._type === 'yearMarker' ? 'ym-' + entry.year : entry._jobRef.id">
-            <!-- Single wrapper per entry; x-show handles yearMarker vs job -->
-            <div>
-
-              <!-- Year marker row -->
-              <div x-show="entry._type === 'yearMarker'" class="flex items-center gap-2 sm:gap-3" style="height:2rem;">
-                <div class="hidden sm:block relative flex-shrink-0 w-8 self-stretch">
-                  <div class="absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-700" style="transform:translateX(-50%)"></div>
-                  <span class="absolute text-[9px] font-mono text-slate-300 dark:text-slate-600 leading-none"
-                    style="top:50%; left:50%; transform:translateX(-50%) translateY(-50%) rotate(-90deg); white-space:nowrap;"
-                    x-text="entry.year"></span>
-                </div>
-                <div class="flex-1"></div>
+        <!-- Job list -->
+        <div class="space-y-2">
+          <template x-for="job in sortedJobs()" :key="job.id">
+            <div class="flex items-start gap-2 sm:gap-3 transition-all duration-300"
+              :class="((activeFocus !== 'all' && !job.tags.includes(activeFocus)) || (searchQuery && !matchesSearch(job))) ? 'opacity-35 saturate-0' : 'opacity-100'">
+              <div class="hidden sm:block relative flex-shrink-0 w-8 self-stretch">
+                <div class="absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-700" style="transform:translateX(-50%)"></div>
+                <div class="absolute w-2.5 h-2.5 rounded-full z-10 ring-2 ring-slate-50 dark:ring-slate-900"
+                  style="top:1.1rem; left:50%; transform:translateX(-50%)" :style="`background:${getTypeColor(job.type)}`"></div>
               </div>
-
-              <!-- Job card row -->
-              <div x-show="entry._type === 'job'"
-                class="flex items-start gap-2 sm:gap-3 transition-all duration-300 pb-2"
-                :class="entry._jobRef && ((activeFocus !== 'all' && !entry._jobRef.tags.includes(activeFocus)) || (searchQuery && !matchesSearch(entry._jobRef))) ? 'opacity-35 saturate-0' : 'opacity-100'">
-
-                <!-- Timeline: year + dot + line -->
-                <div class="hidden sm:block relative flex-shrink-0 w-8 self-stretch">
-                  <div class="absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-700" style="transform:translateX(-50%)"></div>
-                  <span class="absolute text-[10px] font-mono font-semibold text-slate-400 dark:text-slate-500 leading-none"
-                    style="top:1.25rem; left:50%; transform:translateX(-50%) rotate(-90deg); white-space:nowrap;"
-                    x-text="entry._startYear"></span>
-                  <div class="absolute w-2.5 h-2.5 rounded-full z-10 ring-2 ring-slate-50 dark:ring-slate-900"
-                    style="top:0.6rem; left:50%; transform:translateX(-50%)"
-                    :style="entry._jobRef ? `background:${getTypeColor(entry._jobRef.type)}` : ''"></div>
+              <div class="flex-1 min-w-0 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
+                :style="activeFocus !== 'all' && job.tags.includes(activeFocus) ? `border-left: 3px solid ${getCurrentFocusColor()}` : ''">
+                <div @click="job.open = !job.open" class="flex items-start gap-3 p-4 cursor-pointer select-none">
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                      <h3 class="font-semibold text-sm text-slate-900 dark:text-white leading-snug" x-text="job.role"></h3>
+                      <span class="text-xs px-1.5 py-0.5 rounded font-medium flex-shrink-0"
+                        :style="`background:${getTypeColor(job.type)}18; color:${getTypeColor(job.type)}`" x-text="job.type"></span>
+                      <span x-show="job.badge" class="text-xs text-amber-600 dark:text-amber-400 font-medium" x-text="job.badge"></span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                      <a :href="job.links[0].url" target="_blank" @click.stop class="font-semibold text-blue-600 dark:text-blue-400 hover:underline" x-text="job.company"></a>
+                      <span class="text-slate-300 dark:text-slate-600">·</span>
+                      <span class="font-mono text-slate-500 dark:text-slate-400" x-text="job.period"></span>
+                      <span class="text-slate-300 dark:text-slate-600">·</span>
+                      <span class="text-slate-500 dark:text-slate-400" x-text="job.location"></span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mt-1.5">
+                      <template x-for="tag in job.tags" :key="tag">
+                        <span class="text-xs px-1.5 py-0.5 rounded-full font-medium"
+                          :style="`background:${getFocusById(tag).color}15; color:${getFocusById(tag).color}`"
+                          x-text="getFocusById(tag).icon + ' ' + getFocusById(tag).label"></span>
+                      </template>
+                    </div>
+                  </div>
+                  <svg class="w-4 h-4 flex-shrink-0 mt-0.5 text-slate-400 transition-transform duration-200" :class="job.open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                  </svg>
                 </div>
-
-                <!-- Card -->
-                <template x-if="entry._jobRef">
-                  <div class="flex-1 min-w-0 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
-                    :style="activeFocus !== 'all' && entry._jobRef.tags.includes(activeFocus) ? `border-left: 3px solid ${getCurrentFocusColor()}` : ''">
-                  <!-- Collapsed row -->
-                  <div @click="entry._jobRef.open = !entry._jobRef.open" class="flex items-start gap-3 p-4 cursor-pointer select-none group">
-                    <div class="flex-1 min-w-0">
-                      <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                        <h3 class="font-semibold text-sm text-slate-900 dark:text-white leading-snug" x-text="entry._jobRef.role"></h3>
-                        <span class="text-xs px-1.5 py-0.5 rounded font-medium flex-shrink-0"
-                          :style="`background:${getTypeColor(entry._jobRef.type)}18; color:${getTypeColor(entry._jobRef.type)}`"
-                          x-text="entry._jobRef.type"></span>
-                        <span x-show="entry._jobRef.badge" class="text-xs text-amber-600 dark:text-amber-400 font-medium" x-text="entry._jobRef.badge"></span>
-                      </div>
-                      <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                        <a :href="entry._jobRef.links[0].url" target="_blank" @click.stop class="font-semibold text-blue-600 dark:text-blue-400 hover:underline" x-text="entry._jobRef.company"></a>
-                        <span class="text-slate-300 dark:text-slate-600">·</span>
-                        <span class="font-mono text-slate-500 dark:text-slate-400" x-text="entry._jobRef.period"></span>
-                        <span class="text-slate-300 dark:text-slate-600">·</span>
-                        <span class="text-slate-500 dark:text-slate-400" x-text="entry._jobRef.location"></span>
-                      </div>
-                      <div class="flex flex-wrap gap-1 mt-1.5">
-                        <template x-for="tag in entry._jobRef.tags" :key="tag">
-                          <span class="text-xs px-1.5 py-0.5 rounded-full font-medium"
-                            :style="`background:${getFocusById(tag).color}15; color:${getFocusById(tag).color}`"
-                            x-text="getFocusById(tag).icon + ' ' + getFocusById(tag).label"></span>
-                        </template>
-                      </div>
-                    </div>
-                    <svg class="w-4 h-4 flex-shrink-0 mt-0.5 text-slate-400 transition-transform duration-200" :class="entry._jobRef.open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                    </svg>
+                <div x-show="job.open" x-transition class="job-body border-t border-slate-100 dark:border-slate-700/50 px-4 pb-4 pt-3">
+                  <p class="text-xs text-slate-500 dark:text-slate-400 italic mb-3" x-text="job.desc"></p>
+                  <ul class="space-y-1.5 mb-3">
+                    <template x-for="b in job.bullets" :key="b">
+                      <li class="flex gap-2 text-sm text-slate-600 dark:text-slate-300">
+                        <span class="text-blue-500 mt-0.5 flex-shrink-0 text-xs">▸</span><span x-text="b"></span>
+                      </li>
+                    </template>
+                  </ul>
+                  <div class="flex flex-wrap gap-1.5">
+                    <template x-for="t in job.tech" :key="t">
+                      <span class="text-xs font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-md font-mono" x-text="t"></span>
+                    </template>
                   </div>
-                  <!-- Expanded details -->
-                  <div x-show="entry._jobRef.open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="job-body border-t border-slate-100 dark:border-slate-700/50 px-4 pb-4 pt-3">
-                    <p class="text-xs text-slate-500 dark:text-slate-400 italic mb-3" x-text="entry._jobRef.desc"></p>
-                    <ul class="space-y-1.5 mb-3">
-                      <template x-for="b in entry._jobRef.bullets" :key="b">
-                        <li class="flex gap-2 text-sm text-slate-600 dark:text-slate-300">
-                          <span class="text-blue-500 mt-0.5 flex-shrink-0 text-xs">▸</span>
-                          <span x-text="b"></span>
-                        </li>
-                      </template>
-                    </ul>
-                    <div class="flex flex-wrap gap-1.5">
-                      <template x-for="t in entry._jobRef.tech" :key="t">
-                        <span class="text-xs font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-md font-mono" x-text="t"></span>
-                      </template>
-                    </div>
-                    <div x-show="entry._jobRef.links.length > 1" class="flex flex-wrap gap-2 mt-3">
-                      <template x-for="lk in entry._jobRef.links" :key="lk.url">
-                        <a :href="lk.url" target="_blank" class="inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline">
-                          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                          <span x-text="lk.label"></span>
-                        </a>
-                      </template>
-                    </div>
-                  </div>
-                  </div>
-                </template>
-
-              </div> <!-- /job row -->
-            </div> <!-- /entry wrapper -->
+                </div>
+              </div>
+            </div>
           </template>
         </div>
       </section>
@@ -429,34 +383,25 @@
       <section id="skills" class="reveal">
         <div class="flex items-center gap-3 mb-5">
           <span class="text-xl">⚡</span>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Skills</h2>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Skills &amp; Exposure</h2>
           <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
         </div>
-
-        <!-- Skills focus note -->
-        <p x-show="activeFocus !== 'all'" class="text-xs text-slate-500 dark:text-slate-400 mb-3 no-print">
-          Showing skills relevant to <span class="font-semibold" :style="`color:${getCurrentFocusColor()}`" x-text="getCurrentFocus().label"></span> focus ·
-          <button @click="activeFocus='all'" class="underline hover:text-blue-500 transition-colors">Show all</button>
-        </p>
-
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Approximate cumulative hands-on years.</p>
         <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <table class="w-full text-sm">
             <thead>
               <tr class="bg-slate-50 dark:bg-slate-800/80">
-                <th class="text-left px-4 py-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-36">Category</th>
-                <th class="text-left px-4 py-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Skills</th>
-                <th class="text-left px-4 py-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-24 hidden sm:table-cell">Level</th>
+                <th class="text-left px-4 py-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-36">Area</th>
+                <th class="text-left px-4 py-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Detail</th>
+                <th class="text-left px-4 py-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-20 hidden sm:table-cell">Years</th>
               </tr>
             </thead>
             <tbody class="bg-white dark:bg-slate-800 divide-y divide-slate-100 dark:divide-slate-700">
-              <template x-for="row in getFilteredSkills()" :key="row.cat">
+              <template x-for="row in skillRows" :key="row.cat">
                 <tr class="transition-all duration-200"
-                  :class="activeFocus !== 'all' && !row.tags.some(t => t === activeFocus) ? 'opacity-30 saturate-0' : 'opacity-100'">
+                  :class="(activeFocus !== 'all' && !row.tags.includes(activeFocus)) || (searchQuery && !matchesSearch(row)) ? 'opacity-30 saturate-0' : 'opacity-100'">
                   <td class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200 align-top whitespace-nowrap">
-                    <span class="flex items-center gap-1.5">
-                      <span x-text="row.icon"></span>
-                      <span x-text="row.cat"></span>
-                    </span>
+                    <span class="flex items-center gap-1.5"><span x-text="row.icon"></span><span x-text="row.cat"></span></span>
                   </td>
                   <td class="px-4 py-3">
                     <div class="flex flex-wrap gap-1.5">
@@ -464,14 +409,10 @@
                         <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded font-mono" x-text="sk"></span>
                       </template>
                     </div>
+                    <p x-show="row.where" class="text-xs text-slate-400 dark:text-slate-500 mt-1.5" x-text="row.where"></p>
                   </td>
-                  <td class="px-4 py-3 hidden sm:table-cell">
-                    <div class="flex items-center gap-1">
-                      <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-600 flex-1 overflow-hidden">
-                        <div class="h-full rounded-full transition-all duration-500" :style="`width:${row.level}%; background:${getCurrentFocusColor()}`"></div>
-                      </div>
-                      <span class="text-xs text-slate-500 dark:text-slate-400 w-16 flex-shrink-0" x-text="row.levelLabel"></span>
-                    </div>
+                  <td class="px-4 py-3 hidden sm:table-cell align-top">
+                    <span class="text-sm font-mono font-semibold" :style="`color:${getCurrentFocusColor()}`" x-text="row.years"></span>
                   </td>
                 </tr>
               </template>
@@ -484,7 +425,7 @@
       <section id="education" class="reveal">
         <div class="flex items-center gap-3 mb-5">
           <span class="text-xl">🎓</span>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Education & Training</h2>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Education &amp; Training</h2>
           <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
         </div>
         <div class="space-y-3">
@@ -502,18 +443,9 @@
                 </div>
                 <ul class="mt-2 space-y-0.5">
                   <template x-for="b in edu.bullets" :key="b">
-                    <li class="text-xs text-slate-500 dark:text-slate-400 flex gap-1.5">
-                      <span class="text-blue-400 flex-shrink-0">▸</span><span x-text="b"></span>
-                    </li>
+                    <li class="text-xs text-slate-500 dark:text-slate-400 flex gap-1.5"><span class="text-blue-400 flex-shrink-0">▸</span><span x-text="b"></span></li>
                   </template>
                 </ul>
-                <div class="flex flex-wrap gap-1 mt-2">
-                  <template x-for="tag in edu.tags" :key="tag">
-                    <span class="text-xs px-1.5 py-0.5 rounded-full font-medium"
-                      :style="`background:${getFocusById(tag).color}15; color:${getFocusById(tag).color}`"
-                      x-text="getFocusById(tag).icon + ' ' + getFocusById(tag).label"></span>
-                  </template>
-                </div>
               </div>
             </div>
           </template>
@@ -522,51 +454,36 @@
 
       <!-- ── PROJECTS ── -->
       <section id="projects" class="reveal">
-        <div class="flex items-center gap-3 mb-2">
+        <div class="flex items-center gap-3 mb-5">
           <span class="text-xl">🚀</span>
           <h2 class="text-xl font-bold text-slate-900 dark:text-white">Projects</h2>
           <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Selected personal and professional projects. Photos & extended descriptions coming soon.</p>
         <div class="grid md:grid-cols-2 gap-4">
           <template x-for="proj in projects" :key="proj.title">
             <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all overflow-hidden"
               :class="(activeFocus !== 'all' && !proj.tags.includes(activeFocus)) || (searchQuery && !matchesSearch(proj)) ? 'opacity-35 saturate-0' : 'opacity-100'">
-              <!-- Photo placeholder -->
-              <div class="h-36 flex items-center justify-center text-4xl relative overflow-hidden"
-                :style="`background: linear-gradient(135deg, ${proj.color}25, ${proj.color}10)`">
+              <div class="h-28 flex items-center justify-center text-4xl" :style="`background: linear-gradient(135deg, ${proj.color}25, ${proj.color}10)`">
                 <span x-text="proj.emoji"></span>
-                <div class="absolute inset-0 flex items-end p-3 no-print">
-                  <span class="text-xs font-medium opacity-60 text-slate-600 dark:text-slate-400">📷 Photo coming soon</span>
-                </div>
               </div>
               <div class="p-4">
                 <div class="flex items-start justify-between gap-2 mb-1.5">
                   <h3 class="font-semibold text-sm text-slate-900 dark:text-white" x-text="proj.title"></h3>
-                  <span x-show="proj.badge" class="text-xs text-amber-600 dark:text-amber-400 font-medium flex-shrink-0" x-text="proj.badge"></span>
+                  <span x-show="proj.badge" class="text-xs text-amber-600 dark:text-amber-400 font-medium flex-shrink-0 text-right" x-text="proj.badge"></span>
                 </div>
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3" x-text="proj.desc"></p>
-                <div class="flex flex-wrap gap-1.5 mb-3">
+                <a x-show="proj.url" :href="proj.url" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline mb-3">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  <span x-text="proj.urlLabel || 'View live'"></span>
+                </a>
+                <div class="flex flex-wrap gap-1.5">
                   <template x-for="t in proj.tech" :key="t">
                     <span class="text-xs font-mono bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded" x-text="t"></span>
-                  </template>
-                </div>
-                <div class="flex flex-wrap gap-1">
-                  <template x-for="tag in proj.tags" :key="tag">
-                    <span class="text-xs px-1.5 py-0.5 rounded-full font-medium"
-                      :style="`background:${getFocusById(tag).color}15; color:${getFocusById(tag).color}`"
-                      x-text="getFocusById(tag).icon + ' ' + getFocusById(tag).label"></span>
                   </template>
                 </div>
               </div>
             </div>
           </template>
-          <!-- More projects placeholder -->
-          <div class="rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center gap-2 p-6 text-center hover:border-blue-400 transition-colors group min-h-[200px]">
-            <span class="text-3xl">➕</span>
-            <p class="text-sm font-medium text-slate-400 group-hover:text-blue-500 transition-colors">More projects coming soon</p>
-            <p class="text-xs text-slate-400">Photos & descriptions in progress</p>
-          </div>
         </div>
       </section>
 
@@ -579,12 +496,12 @@
         </div>
         <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
           <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-5 text-white">
-            <h3 class="font-semibold mb-1">Let's connect</h3>
-            <p class="text-blue-100 text-sm">Open to embedded systems roles, robotics projects, full-stack positions and consulting opportunities.</p>
+            <h3 class="font-semibold mb-1">Let's talk</h3>
+            <p class="text-blue-100 text-sm">Open to embedded, firmware, connected-devices, robotics and IoT platform roles. Contract or permanent.</p>
           </div>
           <div class="p-5 space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
-              <a href="mailto:kstam@mail.com" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors group">
+              <a href="mailto:kstam@mail.com" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
                 <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0">
                   <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                 </div>
@@ -593,7 +510,7 @@
                   <div class="text-sm font-medium text-slate-900 dark:text-white">kstam@mail.com</div>
                 </div>
               </a>
-              <a href="https://linkedin.com/in/konstantinos-stamatakis-2b958985" target="_blank" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors group">
+              <a href="https://linkedin.com/in/konstantinos-stamatakis-2b958985" target="_blank" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
                 <div class="w-8 h-8 rounded-lg bg-[#0077B5]/10 flex items-center justify-center flex-shrink-0">
                   <svg class="w-4 h-4 text-[#0077B5]" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                 </div>
@@ -603,14 +520,14 @@
                 </div>
               </a>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">📍 Based in Athens, Greece · Available for remote work globally</p>
+            <!-- FIX: was "Available for remote work globally" -->
+            <p class="text-xs text-slate-500 dark:text-slate-400">📍 Athens, Greece · British and Greek citizen — UK and EU right to work, no permit required</p>
           </div>
         </div>
       </section>
 
-      <!-- Footer -->
       <footer class="text-center text-xs text-slate-400 dark:text-slate-500 pb-8 reveal">
-        <p>Built with <span class="font-medium">Tailwind CSS</span> + <span class="font-medium">Alpine.js</span></p>
+        <p>Built with Tailwind CSS + Alpine.js</p>
         <p class="mt-1">© 2026 Konstantinos Stamatakis</p>
       </footer>
 
@@ -618,7 +535,6 @@
   </main>
 </div>
 
-<!-- ═══ ALPINE DATA ═══ -->
 <script>
 function cvApp() {
   return {
@@ -632,471 +548,417 @@ function cvApp() {
     jobKeywords: [],
 
     sections: [
-      { id:'hero',       label:'Home',       icon:'🏠' },
-      { id:'about',      label:'About',      icon:'👤' },
+      { id:'hero', label:'Home', icon:'🏠' },
+      { id:'about', label:'About', icon:'👤' },
       { id:'experience', label:'Experience', icon:'💼' },
-      { id:'skills',     label:'Skills',     icon:'⚡' },
-      { id:'education',  label:'Education',  icon:'🎓' },
-      { id:'projects',   label:'Projects',   icon:'🚀' },
-      { id:'contact',    label:'Contact',    icon:'📬' },
+      { id:'skills', label:'Skills', icon:'⚡' },
+      { id:'education', label:'Education', icon:'🎓' },
+      { id:'projects', label:'Projects', icon:'🚀' },
+      { id:'contact', label:'Contact', icon:'📬' },
     ],
 
+    // FIX: was 6 focuses. Six different self-presentations invites the conclusion that
+    // you are none of them with certainty. Electronics folded into Embedded,
+    // Vision folded into Automation & Robotics.
     focuses: [
-      { id:'all',        label:'All',            icon:'🌐', color:'#64748b',
-        subtitle:'Senior Engineer · 12+ Years',
-        heroTitle:'Embedded · Robotics · Automation · Electronics · Full-Stack',
-        heroDesc:'Senior Engineer · 12+ years delivering embedded firmware, robotics, industrial automation, electronics and full-stack systems across UK and Greece. Patent holder. MSc with Distinction.' },
-      { id:'embedded',   label:'Embedded',        icon:'🔧', color:'#3b82f6',
+      { id:'all', label:'All', icon:'🌐', color:'#64748b',
         subtitle:'Senior Embedded Software Engineer',
-        heroTitle:'Senior Embedded Software Engineer · C/C++ · RTOS · ARM',
-        heroDesc:'Expert in bare-metal and RTOS firmware for ARM MCUs (STM32, Nordic, NXP, Kinetis, AVR, PIC). Bootloaders, CAN-Bus, hardware bring-up and safety-critical systems across IoT, satellite, automotive and industrial sectors.' },
-      { id:'automation', label:'Automation', icon:'🏭', color:'#f97316',
-        subtitle:'Industrial Automation & PLC Engineer',
-        heroTitle:'Industrial Automation Engineer · PLC · SCADA · Motion Control',
-        heroDesc:'Industrial automation experience with PLC/SCADA systems (Beckhoff TwinCAT3) and safety-critical motion control firmware. Real-world deployment in steel manufacturing and stage automation.' },
-      { id:'robotics',   label:'Robotics & Vision', icon:'🤖', color:'#8b5cf6',
-        subtitle:'Robotics, Automation & Machine Vision Engineer',
-        heroTitle:'Robotics & Machine Vision Engineer · ROS · OpenCV · PLC',
-        heroDesc:'Hands-on experience building autonomous robots (ROS-1/2), industrial PLC/SCADA systems (Beckhoff TwinCAT3, Siemens STEP-7) and computer vision systems for industrial measurement and quality control. Custom image processing, AI-assisted parameter training, sensor fusion.' },
-      { id:'electronics',label:'Electronics',       icon:'⚡', color:'#f59e0b',
-        subtitle:'Electronics & Firmware Engineer',
-        heroTitle:'Electronics & Firmware Engineer · PCB · Hardware Bring-up · Sensors',
-        heroDesc:'End-to-end hardware and firmware development: schematic design, PCB layout, component selection, bring-up, testing and production. Experience across power electronics, industrial instruments, audio and motor control.' },
-      { id:'fullstack',  label:'Full-Stack',        icon:'💻', color:'#10b981',
-        subtitle:'Full-Stack Developer (in training)',
-        heroTitle:'Full-Stack Developer · Java / Spring Boot · React · Angular',
-        heroDesc:'Transitioning embedded expertise into full-stack development via intensive bootcamp at AUEB. Building REST APIs, web UIs and database systems — backed by 12+ years of production systems experience.' },
+        heroTitle:'Embedded Firmware · Automation & Robotics · Connected Devices',
+        heroDesc:'12 years of production firmware across the UK and Greece. C/C++ on ARM Cortex-M, RTOS and bare-metal, bootloaders and OTA, CAN and CAN-Open. EN 61508 SIL 3 certified work. Firmware on 500,000+ deployed units. MSc with Distinction, UK patent holder.' },
+      { id:'embedded', label:'Embedded', icon:'🔧', color:'#3b82f6',
+        subtitle:'Senior Embedded Software Engineer',
+        heroTitle:'Embedded Firmware · C/C++ · RTOS · ARM · CAN · SIL 3',
+        heroDesc:'Bare-metal and RTOS firmware for ARM Cortex-M (STM32, Nordic nRF, NXP/Freescale Kinetis), PIC and AVR. Bootloaders and over-the-air update, hardware bring-up from datasheet to driver, and safety-critical control certified to EN 61508 SIL 3 — across satellite communications, battery management, IoT and industrial systems.' },
+      { id:'robotics', label:'Automation & Robotics', icon:'🤖', color:'#8b5cf6',
+        subtitle:'Automation, Robotics & Machine Vision Engineer',
+        heroTitle:'Automation · Robotics · Machine Vision · Motion Control',
+        heroDesc:'Real-time closed-loop control with PID and encoder feedback, motion profiling, CANopen device communication, and OTA update of deployed robot fleets. Machine vision measurement with OpenCV driving actuators on live production lines. Industrial control on Beckhoff TwinCAT 3 in IEC 61131-3.' },
+      { id:'fullstack', label:'Full-Stack', icon:'💻', color:'#10b981',
+        subtitle:'Software Engineer — Backend & Full-Stack',
+        heroTitle:'Java · Spring Boot · C#/.NET · Python · React · Angular',
+        heroDesc:'Completed the Coding Factory full-stack programme at AUEB and shipped two applications, one deployed and live. Java with Spring Boot, C# with ASP.NET Core, Python with FastAPI, React and Angular, PostgreSQL and MongoDB — on top of 12 years of software that had to run unattended in the field.' },
     ],
 
     jobs: [
       { id:1, open:false,
-        role:'Senior Software Engineer – Robotics Researcher',
-        company:'Robotico · THLabs · TWI-Hellas / Innovation Centre Essex Univiversity',
-        companyShort:'Robotico', location:'Athens, GR', period:'Oct 2024 – Present', type:'Contract',
-        tags:['robotics','automation'], badge:'🏅 Patent',
-        summary:'Robotics, machine vision & industrial automation for manufacturing SMEs',
-        desc:'Robotics, machine vision and industrial automation custom solutions for industrial manufacturing SMEs — in collaboration with TWI Hellas (The Welding Institute) and Essex University Innovation Centre UK.',
+        // FIX: title now matches the PDFs and LinkedIn
+        role:'Senior Software Engineer — Automation, Robotics & Machine Vision',
+        company:'Robotico · TWI Hellas / Essex University Innovation Centre',
+        location:'Athens, GR', period:'Oct 2024 – Aug 2026', type:'Contract',
+        // FIX: patent badge removed — you are not a named inventor on the wire feeder
+        tags:['robotics','embedded'], badge:'',
+        desc:'Robotics, machine vision and industrial automation for manufacturing SMEs, on assignment at TWI\u2019s Greek operation.',
         bullets:[
-          'Developed an automated wire feeder machine for the steel industry with real-time length calculation and precise wire placement between metal tubes during production',
-          'Software development of quality control & production monitoring vision machine for metal sheet measurements in steel industry',
-          'Research on AI-powered waste management: battery detection using x-ray detectors and pick-and-place robots',
-          'Collaboration with operators and engineers to troubleshoot and optimise system performance',
+          'Developed an automated wire feeder machine for the steel industry, performing real-time length calculation and precise wire placement between metal tubes during production — deterministic closed-loop control on a Beckhoff TwinCAT 3 industrial controller in IEC 61131-3 Structured Text. The machine was subsequently patented by Robotico.',
+          'Built a production vision system for sheet-metal dimensional quality control — OpenCV measurement pipeline in Python and C++ with a PySide6 operator HMI, running on a live production line.',
+          'Calibrated camera-to-machine coordinate transforms so vision measurements could drive actuator setpoints directly on the line.',
+          'Integrated sensors, cameras, servo drives and encoders into a single control loop; owned commissioning, on-site debugging with operators, and handover.',
+          'Research: AI-based battery detection for waste sorting, fusing X-ray detector data with pick-and-place robots.',
         ],
-        tech:['Python','OpenCV','PySide6 / Qt','Beckhoff TwinCAT3','Structured Text (PLC/SCADA)','ROS-1','VS Code','GitHub'],
+        tech:['Beckhoff TwinCAT 3','IEC 61131-3','Structured Text','Python','C++','OpenCV','PySide6 / Qt','Servo Drives','Encoders','Git'],
         links:[{label:'robotico.gr',url:'https://robotico.gr'},{label:'twi-global.com',url:'https://www.twi-global.com'}],
       },
       { id:2, open:false,
         role:'Senior Embedded Software Engineer → Senior Consultant',
-        company:'Bboxx', companyShort:'Bboxx', location:'UK / Remote (GR)', period:'Dec 2018 – Nov 2024', type:'Permanent → Contract',
+        company:'Bboxx',
+        location:'UK · then from Greece', period:'Dec 2019 – Nov 2024', type:'Permanent → Contract',
         tags:['embedded'], badge:'',
-        summary:'IoT firmware for solar & gas off-grid energy systems — Africa & Asia',
-        desc:'IoT energy platform providing solar and gas energy systems for off-grid markets in Africa and Asia. Transitioned from permanent UK role to Senior Consultant (remote from Greece) in Dec 2023.',
+        desc:'IoT energy platform providing solar and gas systems for off-grid markets in Africa and Asia.',
         bullets:[
-          'Firmware development for all core (8) solar energy and gas products',
-          'Development of production test systems and PCB automated test jigs (Python on Linux / Raspberry Pi)',
-          'Maintenance and feature upgrades for legacy embedded products',
-          'Debugging and optimisation of embedded systems for performance, stability and scalability',
-          'Collaboration with hardware, production and repairs teams for product release',
-          'Managing production team QC processes in China and repair team validation in Rwanda',
+          // FIX: scale was missing entirely
+          'Sole or lead firmware owner for all 8 core solar and gas products — ARM STM32 in C on Keil RTX RTOS and bare-metal — deployed across a fleet that grew past 500,000 solar home systems serving 3.5 million people in sub-Saharan Africa and Pakistan.',
+          'Designed and built the production test systems and automated PCB test jigs — Python on embedded Linux and Raspberry Pi, connected to cloud services.',
+          'Maintained and extended firmware for legacy product generations still in the field; debugging and optimisation for performance, stability and scale.',
+          'Managed firmware-side quality control with the production team in China and the repair validation process in Rwanda, including remote diagnosis of field failures.',
+          'Worked with the hardware, production and repairs teams to take each product through release.',
+          'Transitioned to Senior Consultant in Dec 2023, continuing development on the same platform from Greece for a further 12 months.',
         ],
-        tech:['ARM STM32','C','Keil RTX RTOS','Bare-Metal C','Python','Linux','Raspberry Pi','GSM / IoT','Keil uVision','GitHub'],
+        tech:['ARM STM32','C','Keil RTX RTOS','Bare-Metal','Python','Embedded Linux','Raspberry Pi','GSM','Cloud-connected test jigs','Keil uVision'],
         links:[{label:'bboxx.com',url:'https://www.bboxx.com'}],
       },
       { id:3, open:false,
-        role:'Senior Embedded Software Engineer Consultant',
-        company:'Dexory', companyShort:'Dexory', location:'UK (Remote)', period:'Jan 2023 – Dec 2023', type:'Contract',
+        role:'Senior Embedded Software Engineer (Contract)',
+        company:'Dexory', location:'UK · concurrent with Bboxx', period:'Jan 2023 – Dec 2023', type:'Contract',
         tags:['embedded','robotics'], badge:'',
-        summary:'Firmware for autonomous inventory-scanning warehouse robots (ROS-1 / ROS-2)',
-        desc:'Autonomous navigated warehouse robots with real-time path planning for inventory scanning and analytics. Dexory is a world-leading contributor to open-source ROS-2 development.',
+        // FIX: removed "Dexory is a world-leading contributor to open-source ROS-2" — their credential, not yours
+        desc:'Autonomous warehouse robots providing real-time inventory scanning and analytics.',
         bullets:[
-          'Firmware development for autonomous stock-scanning warehouse robots',
-          'Redesign and integration of next-generation robotics sensors, lighting systems and power electronics (PSU, BMS)',
-          'Designed and implemented a custom CAN-Open communication protocol for robot commands and telemetry',
-          'Integrated Feaser Open Bootloader for OTA firmware updates via CAN-Bus',
-          'Maintaining Teensy microcontroller firmware (C++ / Platform-IO) for legacy electronics',
-          'Contributed to ROS-2 robot software upgrades and hardware bring-up',
+          'Owned firmware for the robot\u2019s embedded subsystems — STM32 in C with FreeRTOS — covering sensors, lighting systems and power electronics (PSU, BMS).',
+          'Designed and implemented a custom CAN-Open protocol over CAN bus for robot commands and telemetry.',
+          'Integrated the OpenBLT (Feaser) bootloader for over-the-air firmware update via CAN bus, removing physical access from the update path for a deployed robot fleet.',
+          // FIX: was "Contributed to ROS-2 robot software upgrades" — you don't write ROS. This is the honest version.
+          'Worked at the firmware boundary of a ROS-based robot platform: defined and implemented the CAN interface consumed by the ROS control layer, and supported integration and field debugging.',
+          'Redesigned and integrated next-generation robotics sensors and lighting; maintained legacy Teensy firmware in C++ on Platform-IO.',
         ],
-        tech:['STM32','C','FreeRTOS','CAN-Open','Feaser Bootloader','C++ / Teensy','Platform-IO','ROS-1 / ROS-2','VS Code','GitHub'],
+        tech:['STM32','C','C++','FreeRTOS','CAN','CAN-Open','OpenBLT (Feaser)','Teensy','Platform-IO','IMU'],
         links:[{label:'dexory.com',url:'https://www.dexory.com'}],
       },
       { id:4, open:false,
-        role:'Senior Embedded Software Engineer Consultant',
-        company:'Steatite', companyShort:'Steatite', location:'UK (Remote, parallel)', period:'Jan 2021 – Jul 2022', type:'Contract (parallel)',
+        role:'Senior Embedded Software Engineer (Contract)',
+        company:'Steatite', location:'UK · concurrent with Bboxx', period:'Jan 2021 – Jul 2022', type:'Contract',
         tags:['embedded'], badge:'',
-        summary:'Firmware for modular lithium BMS — industrial rugged battery systems',
-        desc:'Industrial embedded computing and rugged lithium battery systems. Parallel 2nd contract role during COVID.',
+        desc:'Industrial embedded computing and rugged lithium battery systems.',
         bullets:[
-          'Firmware development for modular lithium battery management system (BMS)',
-          'Hardware bring-up and system testing',
-          'Embedded system integration with industrial power electronics',
-          'Bare-metal firmware development on AVR microcontroller',
-          'CAN Bus communication for battery modules',
-          'Integrated Feaser Open Bootloader for OTA firmware updates via CAN-Bus',
+          'Bare-metal AVR firmware for a modular lithium battery management system (BMS), with CAN bus communication between battery modules.',
+          'Hardware bring-up, system testing and embedded integration with industrial power electronics.',
+          'Imported the OpenBLT (Feaser) bootloader for over-the-air firmware update over CAN.',
         ],
-        tech:['AVR','C (Bare-Metal)','CAN Bus','Feaser Bootloader'],
+        tech:['AVR','Bare-Metal C','CAN Bus','OpenBLT (Feaser)','Power Electronics'],
         links:[{label:'steatite.co.uk',url:'https://www.steatite.co.uk'}],
       },
       { id:5, open:false,
-        role:'Senior Embedded Software Engineer Consultant',
-        company:'Packet Storm', companyShort:'Packet Storm', location:'UK (parallel)', period:'Oct 2020 – Dec 2020', type:'Contract (parallel)',
+        role:'Senior Embedded Software Engineer (Contract)',
+        company:'Packet Storm', location:'UK · concurrent with Bboxx', period:'Oct 2020 – Dec 2020', type:'Contract',
         tags:['embedded'], badge:'',
-        summary:'Wearable health monitor — BLE, SpO₂, heart rate & body temperature',
-        desc:'Embedded consultancy specialising in low-power and wireless devices. Parallel 2nd contract role during COVID.',
+        desc:'Embedded consultancy specialising in low-power and wireless devices.',
         bullets:[
-          'Firmware development for wearable health monitoring device (body temperature, SpO₂, heart rate)',
-          'Hardware bring-up and testing of sensors and wireless communications',
-          'ARM Nordic microcontroller programming in C bare-metal design',
-          'Bluetooth Low Energy (BLE) wireless communications',
+          'Bare-metal C firmware on ARM Nordic for a wearable health monitor measuring body temperature, oxygen saturation and heart rate.',
+          'Hardware bring-up and test of sensors and Bluetooth Low Energy wireless communications.',
         ],
-        tech:['Nordic nRF','C (Bare-Metal)','BLE / Bluetooth','Sensors'],
+        tech:['Nordic nRF','Bare-Metal C','Bluetooth LE','Optical Sensors'],
         links:[{label:'pstorm.co.uk',url:'https://www.pstorm.co.uk'}],
       },
       { id:6, open:false,
         role:'Embedded Software Engineer',
-        company:'Phasor Solutions (Hanwha Group)', companyShort:'Phasor Solutions', location:'UK', period:'Apr 2018 – Nov 2019', type:'Permanent',
+        company:'Phasor Solutions (Hanwha Group)', location:'UK', period:'Apr 2018 – Nov 2019', type:'Permanent',
         tags:['embedded'], badge:'',
-        summary:'Satellite antenna firmware — electronic beam steering for communications-on-the-move',
-        desc:'Satellite antenna with electronic beam steering for communications-on-the-move (in-flight, over land and at sea). A very low-profile antenna enabling almost any vehicle surface to receive and send satellite signals. Acquired by Hanwha Group.',
+        desc:'Flat-panel electronically beam-steered satellite antennas for communications-on-the-move: a very low-profile array conformal to almost any vehicle surface, transmitting and receiving in-flight, at sea and over land.',
         bullets:[
-          'Development of firmware for the main controlling unit of the Phasor antennas',
-          'Development of firmware for the microwave carrier signal generator board',
-          'Development of firmware for the power supply boards',
-          'ARM STM32 programming in C with Keil RTX RTOS using Keil uVision',
-          'C Bare-Metal design on PIC8 microcontroller (MPLAB-X)',
-          'Ethernet / CAN Bus / I2C / SPI / SD-Card / Flash NAND & NOR + file system',
-          'Custom file and firmware transfer protocol over CAN Bus; Custom Bootloader design',
-          'Team of 6 senior engineers; supported R&D and hardware departments on testing',
+          'Firmware for the antenna\u2019s main control unit, the microwave carrier signal generator board and the power supply boards, in a team of six senior engineers.',
+          'ARM STM32 in C running Keil RTX real-time OS in Keil uVision; bare-metal C on PIC8 using MPLAB-X.',
+          'Ethernet, CAN bus, I²C and SPI; SD card plus NAND and NOR flash with file system.',
+          'File and firmware transfer over CAN bus with a custom bootloader.',
+          'Supported the R&D and hardware departments on board bring-up and test.',
         ],
-        tech:['STM32','C','Keil RTX RTOS','PIC8','MPLAB-X','Ethernet','CAN Bus','I2C / SPI','Custom Bootloader','Keil uVision'],
+        tech:['ARM STM32','C','Keil RTX RTOS','PIC8','MPLAB-X','Ethernet','CAN Bus','I2C','SPI','NAND/NOR Flash FS','Custom Bootloader'],
         links:[{label:'hanwha.com',url:'https://www.hanwha.com'}],
       },
       { id:7, open:false,
         role:'Embedded Software Developer',
-        company:'Kinesys', companyShort:'Kinesys', location:'UK', period:'Aug 2016 – Apr 2018', type:'Permanent',
-        tags:['embedded','automation'], badge:'',
-        summary:'Safety-critical motion control firmware for variable-speed chain hoists (stage automation)',
-        desc:'Variable speed chain hoist motion control safety-critical systems for stage automation and live entertainment.',
+        company:'Kinesys', location:'UK', period:'Aug 2016 – Apr 2018', type:'Permanent',
+        tags:['embedded','robotics'], badge:'⚙️ SIL 3',
+        desc:'Variable-speed chain hoist motion control for stage automation and live entertainment.',
         bullets:[
-          'Development of the Apex product — Kinesys\'s most advanced variable-speed chain hoist control, compliant with latest safety standards',
-          'Firmware development for both controller and hoist; system-level debugging and validation',
-          'Implementation of safety-critical real-time control logic, data logging and monitoring',
-          'ARM Kinetis MCUs running uTasker pre-emptive OS and Bare-Metal C projects',
-          'MODBUS TCP / MODBUS Serial RS485 / I2C / SPI communications',
-          'GUI design, ADC/digital peripherals, SD Card and Flash file systems',
-          'Custom file and firmware transfer protocol design',
-          'Guided by the author of the uTasker OS and the Kinesys senior director',
+          // FIX: was "compliant with latest safety standards" — zero information. These are the actual standards.
+          'Lead firmware developer for Apex, Kinesys\u2019 flagship variable-speed chain hoist controller — a SIL 3 system certified to EN 61508-SIL3 and DIN 56950 and compliant with DGUV 17 (BGV C1), with SIL 3 monitoring of speed, ramps, load, position and brakes for loads moving above people.',
+          'Implemented safety-critical real-time control logic achieving sub-millimetre positioning and true zero-speed load holding with open brakes, using SSI absolute encoders, dual monitored brakes and an integrated load cell.',
+          'Closed-loop velocity and position control with PID tuning, motion profiling with controlled acceleration ramps, and coordinated multi-axis moves across grouped hoists.',
+          'ARM Kinetis MCUs running the uTasker pre-emptive RTOS alongside bare-metal C; Modbus TCP and RS485, I²C and SPI; ADC and digital peripherals; SD-card and flash file systems.',
+          'Designed a custom file and firmware transfer protocol, plus compatibility checking and self-configuration of parameters across product generations.',
+          'Simulated the target hardware in Visual Studio so control logic could be developed and regression-tested without occupying a physical hoist rig.',
+          'Guided directly by the author of the uTasker RTOS and the Kinesys engineering director.',
         ],
-        tech:['ARM Kinetis','C','uTasker RTOS','Bare-Metal C','Modbus TCP/RTU','RS485','I2C / SPI','Rowley Crossworks','MS Visual Studio'],
-        links:[{label:'kinesys.co.uk',url:'http://www.kinesys.co.uk'}],
+        tech:['ARM Kinetis','C','uTasker RTOS','EN 61508 SIL 3','DIN 56950','DGUV 17','SSI Encoders','PID','Modbus TCP/RS485','Rowley CrossWorks'],
+        links:[{label:'kinesys.com',url:'https://www.kinesys.com'}],
       },
       { id:8, open:false,
-        role:'Development Engineer',
-        company:'Stanhope Seta Ltd', companyShort:'Stanhope Seta', location:'UK', period:'Nov 2014 – Aug 2016', type:'Permanent',
-        tags:['vision','electronics','embedded'], badge:'🏅 Patent',
-        summary:'Petroleum lab instruments — image processing, embedded firmware & PCB design. Patent holder.',
-        desc:'Petroleum laboratory, calibration and analytical measurement instruments for oil & gas industry product quality tests.',
+        role:'Development Engineer — Named Inventor, UK Patent GB1603432.4',
+        company:'Stanhope Seta Ltd', location:'UK', period:'Nov 2014 – Aug 2016', type:'Permanent',
+        tags:['embedded','robotics'], badge:'🏅 Patent',
+        desc:'Petroleum laboratory, calibration and analytical measurement instruments for oil & gas quality testing.',
         bullets:[
-          '🏅 Inventor: Patent GB1603432.4 — Centrifuge Tube Reader',
-          'Centrifuge Tube Reader: instrument measuring liquid/solid volume in volumetric tubes using image processing',
-          'Centrifuge Data Logger: high-temperature miniature data logger resistant to high G-forces, transferring data to the Reader',
-          'Colour of Grease: optical instrument measuring colour difference using chromaticity diagrams of various colour systems',
-          'Computer vision (OpenCV): custom algorithms for feature geometry recognition and AI-assisted parameter training',
-          'C++ on Linux, cross-compiling for Raspberry Pi and BeagleBone; Qt Creator GUI design',
-          'C Bare-Metal programming for PIC microcontrollers (MPLAB-X)',
-          'Electronic design, PCB testing and assembly; mechanical design of optical equipment',
+          'Invented and built the Centrifuge Tube Reader (UK Patent GB1603432.4): an optical instrument measuring liquid and solid volumes in volumetric tubes using custom image-processing algorithms, with feature-geometry recognition and assisted parameter training across a wide image set.',
+          'Centrifuge Data Logger: a miniature logger resistant to high temperature and high mechanical force, mounted on volumetric tubes to record conditions during centrifuge tests and transfer data to the Tube Reader.',
+          'Colour of Grease: an optical instrument measuring colour difference between grease samples and presenting results on chromaticity diagrams.',
+          'C++ and Python on embedded Linux, cross-compiled for Raspberry Pi and BeagleBone; Qt Creator GUIs; OpenCV; bare-metal C on PIC with MPLAB-X.',
+          'PCB design, test and assembly; optical and mechanical design of the imaging path and lighting.',
+          'Sustained the shipped instrument line: firmware fixes and feature work driven by feedback from customers and commercial partners.',
         ],
-        tech:['C++','Python','OpenCV','Qt Creator','Linux','Raspberry Pi','BeagleBone','PIC','MPLAB-X','PCB Design'],
+        tech:['C++','Python','Embedded Linux','Raspberry Pi','BeagleBone','OpenCV','Qt Creator','PIC','MPLAB-X','PCB Design','Optical Design'],
         links:[{label:'stanhope-seta.co.uk',url:'https://www.stanhope-seta.co.uk'}],
       },
       { id:9, open:false,
-        role:'Firmware Design Engineer',
-        company:'General Engine Management Systems', companyShort:'GEMS', location:'UK', period:'Sep 2014 – Nov 2014', type:'Contract',
+        role:'Firmware Design Engineer (Contract)',
+        company:'General Engine Management Systems', location:'UK', period:'Sep 2014 – Nov 2014', type:'Contract',
         tags:['embedded'], badge:'',
-        summary:'Motorsport GPS telemetry & CAN Bus data acquisition over radio frequency',
-        desc:'Motorsport location tracking and telemetry data acquisition devices over radio frequency.',
+        desc:'Motorsport location tracking and telemetry data acquisition over radio frequency.',
         bullets:[
-          'Design and development of transmitter module: GPS sensor → serial → CAN Bus → RF (for racing cars)',
-          'Design and development of receiver module: RF → CAN Bus → serial → PC GUI (data logging & display)',
-          'Upgraded existing data logger to support USB communications for data download',
-          'C Bare-Metal and Assembly programming on ARM Freescale MCUs (Code Warrior)',
-          'Electronic design and schematic capture in OrCAD',
+          'Designed a transmitter module for racing cars: reads GPS over serial, converts and forwards to the vehicle CAN bus, and transmits CAN-formatted data over an RF module.',
+          'Built the matching receiver for remote data logging, converting RF back to serial for a PC GUI.',
+          'Extended an existing data logger with USB download. Bare-metal C and assembly on Freescale ARM in CodeWarrior; electronic design and schematic capture in OrCAD.',
         ],
-        tech:['ARM Freescale','C (Bare-Metal)','Assembly','CAN Bus','GPS / RF','Code Warrior','OrCAD'],
+        tech:['Freescale ARM','Bare-Metal C','Assembly','CodeWarrior','CAN Bus','GPS','RF','USB','OrCAD'],
         links:[{label:'gems.co.uk',url:'https://www.gems.co.uk'}],
       },
       { id:10, open:false,
         role:'Electronics & Software Design Engineer',
-        company:'Norco Group Ltd', companyShort:'Norco Group', location:'UK', period:'Jun 2013 – Jun 2014', type:'Graduate',
-        tags:['electronics','fullstack'], badge:'',
-        summary:'Touch panel HMI for industrial battery chargers — C# .NET, Windows CE, HTML/JS web interface',
-        desc:'Industrial power electronics — battery chargers and UPS. MSc final project in collaboration with Norco Group.',
+        company:'Norco Group Ltd', location:'UK', period:'Jun 2013 – Jun 2014', type:'Graduate',
+        tags:['embedded','fullstack'], badge:'',
+        desc:'Industrial power electronics: battery chargers and UPS. MSc final project in collaboration with Norco Group.',
         bullets:[
-          'Designed and developed C# .NET Server/Client applications for local and remote control of Norco products',
-          'Cross-compiled for ARM-based touch panel running Windows Embedded CE',
-          'Windows PC HMI executable application + HTML/CSS/JavaScript web HMI page',
-          'Assisted in design of microcontroller board and power electronics (PCB layout, thermal calculations)',
-          'Produced CAD mechanical layouts for charger prototype',
-          'Assembled, cabled and tested two 1kW thyristor industrial battery smart charger prototypes',
+          'C#/.NET server and client applications for local and remote control of industrial battery chargers, cross-compiled for an ARM touch-panel HMI running Windows Embedded CE, plus a Windows desktop build and an HTML/JavaScript web HMI served by the panel\u2019s own embedded server.',
+          'Contributed to microcontroller board and power electronics design — component specification, PCB layout, thermal calculations and documentation; produced CAD layouts.',
+          'Assembled, cabled and tested two 1 kW thyristor smart charger prototypes.',
         ],
-        tech:['C#','.NET','Windows Embedded CE','HTML / CSS / JavaScript','Visual Studio','CAN Bus','PCB Design'],
+        tech:['C#','.NET','Windows Embedded CE','ARM cross-compile','HTML/CSS/JavaScript','Visual Studio','CAN Bus','PCB Layout','CAD'],
         links:[{label:'norcoenergy.com',url:'https://www.norcoenergy.com'}],
       },
       { id:11, open:false,
-        role:'Electronics Engineer Placement — Distinction',
-        company:'Hellenic Technology of Robotics', companyShort:'HTR', location:'Athens, GR', period:'Feb 2011 – Jul 2011', type:'Placement',
-        tags:['robotics','electronics'], badge:'',
-        summary:'Four-legged autonomous robot for kinematics algorithm research — merit bonus',
-        desc:'Four-legged autonomous robot for kinematics algorithm research. Awarded merit-based bonus salary for high productivity.',
+        role:'Electronics Engineer Placement (Distinction)',
+        company:'Hellenic Technology of Robotics', location:'Athens, GR', period:'Feb – Jul 2011', type:'Placement',
+        tags:['robotics','embedded'], badge:'',
+        desc:'Four-legged autonomous robot built as a research platform for kinematics algorithms.',
         bullets:[
-          'Developed and assembled a four-legged autonomous robot platform',
-          'Integrated sensors and actuators for motion control and kinematics algorithms',
-          'Performed system testing, calibration and debugging',
-          'Schematic capture of electrical circuit layouts',
+          'Wired, assembled and tested the robot\u2019s electronic boards with its sensors and actuators, then programmed and validated the integrated platform.',
+          'Supported kinematics and control algorithm work on a walking platform; produced the electrical schematic layouts.',
+          'Awarded a merit-based bonus for productivity.',
         ],
-        tech:['Electronics','Robotics','Sensors & Actuators','Kinematics','PCB Assembly'],
-        links:[{label:'HTR.gr',url:'https://www.HTR.gr'}],
+        tech:['Legged Robot Platform','Servo Actuators','Sensors','Kinematics','Schematic Capture'],
+        links:[{label:'htr.gr',url:'https://www.htr.gr'}],
       },
       { id:12, open:false,
         role:'Electronics Engineer Apprentice',
-        company:'ANS Audio', companyShort:'ANS Audio', location:'Athens, GR', period:'Sep 2008 – Jun 2010', type:'Part-time',
-        tags:['electronics'], badge:'',
-        summary:'Bespoke audio electronics — guitar amplifiers, effects pedals & AVR-controlled machinery',
-        desc:'Electronics for bespoke audio equipment for electric musical instrument enthusiasts and professionals.',
+        company:'ANS Audio', location:'Athens, GR', period:'Sep 2008 – Jun 2010', type:'Part-time',
+        tags:['embedded'], badge:'',
+        desc:'Electronics for bespoke audio equipment for electric musical instrument professionals.',
         bullets:[
-          'Development of solid-state electric guitar amplifier',
-          'Assisted in design of vacuum tube guitar amplifier and guitar effect pedals',
-          'Assisted on development of automated transformer producer machine controlled via AVR microcontroller',
-          'PCB assembly of ANS products; repairs of musical instrument electronics',
+          'Development of a solid-state electric guitar amplifier; assisted on a vacuum-tube amplifier and effect pedals.',
+          'Assisted on an AVR-controlled automated transformer winding machine.',
+          'PCB assembly and repair of musical instrument electronics.',
         ],
         tech:['Analog Electronics','AVR','PCB Assembly','Audio Engineering'],
         links:[{label:'ans-audio.com',url:'https://www.ans-audio.com'}],
       },
     ],
 
+    // FIX: replaced self-assessed percentage bars with cumulative years — verifiable, and
+    // what recruiters actually search on ("CAN bus 5 years").
     skillRows: [
-      { cat:'Languages', icon:'📝', tags:['embedded','robotics','automation','fullstack','electronics'], level:95, levelLabel:'Expert',
-        items:['C','C++','C#','Python','Java','JavaScript','TypeScript','Structured Text'] },
-      { cat:'Embedded Systems', icon:'🔧', tags:['embedded'], level:95, levelLabel:'Expert',
-        items:['ARM STM32','Nordic nRF','NXP / Freescale','Kinetis','PIC','AVR','FreeRTOS','Keil RTX','uTasker','Bare-Metal','RTOS','Bootloaders','Hardware Bring-up','Keil uVision','MPLAB-X','Platform-IO'] },
-      { cat:'Communications', icon:'📡', tags:['embedded','electronics','automation'], level:90, levelLabel:'Expert',
-        items:['CAN','CAN-Open','Modbus TCP/RTU','RS485','SPI','I2C','UART','USB','Ethernet','TCP/IP','BLE','GSM','GPS','RF'] },
-      { cat:'Robotics & Vision', icon:'🤖', tags:['robotics'], level:80, levelLabel:'Advanced',
-        items:['ROS-1','ROS-2','OpenCV','Python / OpenCV','Sensor Integration','IMU','LiDAR','Cameras','Encoders','PIDs'] },
-      { cat:'PLC & Automation', icon:'🏭', tags:['automation'], level:78, levelLabel:'Advanced',
-        items:['Beckhoff TwinCAT3','Siemens STEP-7','Structured Text','Motion Control','SCADA / HMI'] },
-      { cat:'Electronics & HW', icon:'⚡', tags:['electronics'], level:85, levelLabel:'Advanced',
-        items:['PCB Design','Schematic Capture','Hardware Bring-up','Power Electronics','Oscilloscopes','Logic Analysers','OrCAD','CubeMX','Soldering & Assembly'] },
-      { cat:'Full-Stack', icon:'💻', tags:['fullstack'], level:55, levelLabel:'Growing',
-        items:['Java','Spring Boot','Spring Security','Hibernate / JPA','REST APIs','C# / .NET','ASP.NET Core','React','Angular','TypeScript','MySQL','PostgreSQL','MongoDB','Docker','Maven / Gradle'] },
-      { cat:'Tools & DevOps', icon:'🛠️', tags:['embedded','fullstack','robotics','automation'], level:80, levelLabel:'Advanced',
-        items:['Git / GitHub','VS Code','IntelliJ IDEA','Docker','CI/CD','Wireshark','Linux','Raspberry Pi','BeagleBone'] },
+      { cat:'Bare-metal C', icon:'🔧', tags:['embedded','robotics'], years:'~12 yrs',
+        items:['C','PIC','AVR','Kinetis','STM32','Nordic nRF','Teensy'],
+        where:'Every role since 2013' },
+      { cat:'Board & wireless', icon:'📡', tags:['embedded','robotics'], years:'~12 yrs',
+        items:['SPI','I2C','UART','RS485','USB','Bluetooth LE','GSM','RF'],
+        where:'Every embedded role; BLE on ARM Nordic at Packet Storm' },
+      { cat:'C on ARM Cortex-M', icon:'⚙️', tags:['embedded','robotics'], years:'~10 yrs',
+        items:['STM32','Nordic nRF','NXP / Freescale Kinetis'],
+        where:'Bboxx, Phasor, Dexory, Kinesys, Packet Storm' },
+      { cat:'RTOS', icon:'⏱️', tags:['embedded','robotics'], years:'~9 yrs',
+        items:['Keil RTX','uTasker','FreeRTOS'],
+        where:'Bboxx, Phasor, Kinesys, Dexory' },
+      { cat:'Embedded Linux', icon:'🐧', tags:['embedded','fullstack'], years:'~8 yrs',
+        items:['Raspberry Pi','BeagleBone','Cross-compilation','Python','C++'],
+        where:'Stanhope Seta, Bboxx, Robotico — including cloud-connected production test jigs' },
+      { cat:'CAN & CAN-Open', icon:'🔗', tags:['embedded','robotics'], years:'~5 yrs',
+        items:['CAN','CAN-Open','CANopen device profiles'],
+        where:'Five employers: Dexory (custom protocol), Steatite, Phasor, Norco, GEMS' },
+      { cat:'Bootloaders & OTA', icon:'⬆️', tags:['embedded','robotics'], years:'~5 yrs',
+        items:['Custom bootloaders','OpenBLT (Feaser)','OTA over CAN'],
+        where:'Kinesys, Phasor (custom); Dexory, Steatite (deployed fleets)' },
+      { cat:'C++', icon:'📘', tags:['embedded','robotics','fullstack'], years:'~5 yrs',
+        items:['C++','Qt','Platform-IO'],
+        where:'Stanhope Seta, Dexory, Robotico' },
+      { cat:'Modbus', icon:'🏭', tags:['embedded','robotics'], years:'~4 yrs',
+        items:['Modbus TCP','Modbus RS485'],
+        where:'Kinesys, Robotico (TwinCAT)' },
+      { cat:'Machine vision', icon:'👁️', tags:['robotics'], years:'~4 yrs',
+        items:['OpenCV','Qt Creator','PySide6','Camera calibration'],
+        where:'Stanhope Seta (patented instrument), Robotico (production QC)' },
+      { cat:'Motion control', icon:'🎛️', tags:['robotics'], years:'~4 yrs',
+        items:['PID','SSI absolute encoders','Servo drives','Stepper motors','Motion profiling'],
+        where:'Kinesys, Robotico, HTR' },
+      { cat:'Safety-critical', icon:'🛡️', tags:['embedded','robotics'], years:'~2 yrs',
+        items:['EN 61508 SIL 3','DIN 56950','DGUV 17','Regulatory data logging'],
+        where:'Kinesys — certified motion control for loads moving above people' },
+      { cat:'PLC & SCADA', icon:'🖲️', tags:['robotics'], years:'~2 yrs',
+        items:['Beckhoff TwinCAT 3','IEC 61131-3 Structured Text','Siemens SIMATIC STEP-7'],
+        where:'Robotico; STEP-7 / WinCC during MSc' },
+      { cat:'Backend', icon:'💻', tags:['fullstack'], years:'2025–26',
+        items:['Java 21','Spring Boot','Spring Security','Hibernate/JPA','C# / ASP.NET Core','Python / FastAPI','REST','JWT','PostgreSQL','MongoDB'],
+        where:'Coding Factory at AUEB; two shipped applications, one deployed' },
+      { cat:'Frontend', icon:'🎨', tags:['fullstack'], years:'2025–26',
+        items:['React 19','TypeScript','Angular','Tailwind','JavaScript'],
+        where:'KostaBank front end migrated from vanilla JS to React' },
+      { cat:'Hardware', icon:'🔬', tags:['embedded','robotics'], years:'~12 yrs',
+        items:['Bring-up','Datasheet-to-driver','Schematic capture','OrCAD','PCB design & test','Oscilloscope','Logic analyser'],
+        where:'Every hands-on role' },
+      { cat:'Tools', icon:'🛠️', tags:['embedded','robotics','fullstack'], years:'—',
+        items:['Keil uVision','STM32CubeMX','MPLAB-X','Platform-IO','Rowley CrossWorks','CodeWarrior','Git','VS Code','Visual Studio','IntelliJ','Docker','CI/CD'],
+        where:'' },
     ],
 
     education: [
-      { title:'Coding Factory — Full-Stack Bootcamp', institution:'Athens University of Economics and Business (AUEB)',
+      { title:'Coding Factory — Full-Stack Programme', institution:'Athens University of Economics and Business (AUEB)',
         url:'https://codingfactory.aueb.gr', period:'Oct 2025 – Jul 2026', icon:'🖥️', color:'#10b981',
         tags:['fullstack'],
-        bullets:['Java (Spring Boot, Security, Hibernate/JPA) · C# (.NET, ASP.NET, EF) · Python (FastAPI, Django, ML/AI)','React (Hooks, Router) · Angular (Material, Reactive Forms) · TypeScript · JavaScript','SQL (MySQL, PostgreSQL) · NoSQL (MongoDB) · REST APIs · Docker · CI/CD · Agile/Scrum'] },
-      { title:'MSc Automation & Control Engineering — Distinction', institution:'Edinburgh Napier University, UK',
-        url:'https://www.napier.ac.uk/courses/msc-automation-and-control-postgraduate-fulltime', period:'2013 – 2014', icon:'🎓', color:'#3b82f6',
-        tags:['embedded','automation','robotics'],
-        bullets:['Distinction marks achieved in all modules','Relevant: AVR/PIC microcontrollers, Siemens STEP-7 WINcc PLC/SCADA, Simulink, LabVIEW','Final project: Embedded HMI for Industrial Battery Chargers (Norco Group)'] },
-      { title:'BEng Electronics Engineering', institution:'Higher Technological Educational Institute of Athens',
-        url:'https://www.uniwa.gr/spoydes/scholes-kai-tmimata/feng/eee', period:'2005 – 2011', icon:'⚡', color:'#f59e0b',
-        tags:['electronics','embedded','automation'],
-        bullets:['Relevant: AVR microcontrollers, Siemens PLCs, Matlab, Simulink, LabVIEW','Final project: Design & Development of a CNC Mill (Distinction — 100%)','Army Service 2009–2010 (parallel) — Army Telecommunications Department'] },
+        bullets:[
+          'Backend: Java (Spring Boot, Spring Security, Spring Data, Hibernate/JPA), C# (.NET Core, ASP.NET Core, Entity Framework), Python (FastAPI, Django, NumPy, Pandas).',
+          'Frontend: JavaScript (Node.js, jQuery, AJAX, Fetch), TypeScript, React (Hooks, Router, Authentication), Angular (Material, Routing, Reactive Forms).',
+          'Databases: MySQL, PostgreSQL, SQL Server, MongoDB; ORM with Hibernate, EF Core, Mongoose.',
+          'Architecture and tooling: REST APIs, MVC/SOA/DAO/DTO, design patterns, JUnit, Docker, CI/CD, Agile/Scrum.',
+        ] },
+      { title:'MSc Automation & Control Engineering — Distinction in all modules', institution:'Edinburgh Napier University, UK',
+        url:'https://www.napier.ac.uk', period:'2013 – 2014', icon:'🎓', color:'#3b82f6',
+        tags:['embedded','robotics'],
+        bullets:[
+          'Distinction in every module. Taught and examined in English.',
+          'Training in AVR and PIC microcontrollers, Siemens SIMATIC STEP-7 / WinCC PLC and SCADA, MATLAB, Simulink and LabVIEW.',
+          'Final project: embedded HMI for industrial battery chargers, with Norco Group.',
+        ] },
+      // FIX: was "Higher Technological Educational Institute of Athens" — the old name
+      { title:'BEng Electronics Engineering (2:1)', institution:'University of West Attica, Athens',
+        url:'https://www.uniwa.gr', period:'2005 – 2011', icon:'⚡', color:'#f59e0b',
+        tags:['embedded','robotics'],
+        bullets:[
+          'Final project (100%): CNC mill — PC software extracting Cartesian coordinates and tool paths from a 3D CAD model, driving a microcontroller and stepper motors through a custom interface circuit. Full hardware and firmware.',
+          'Army Service 2009–2010, in parallel — Telecommunications Department (Διαβιβάσεις).',
+        ] },
     ],
 
     projects: [
-      // ── 2026
-      { title:'KostaBank — Banking Web App', badge:'Coding Factory · 2026',
+      { title:'KostaBank — full-stack banking application', badge:'Live · 2026',
         emoji:'🏦', color:'#3b82f6',
-        desc:'Full-stack banking application with account management, transfers, loan calculator, virtual card, S&P 500 live chart and transaction history.',
-        tech:['Java','Spring Boot','Spring Security','JavaScript','Tailwind CSS','Chart.js'], tags:['fullstack'] },
-      // ── 2024–Present
-      { title:'Automated Wire Feeder Machine', badge:'🏅 Patent · Robotico · 2024–Present',
-        emoji:'🏭', color:'#10b981',
-        desc:'Industrial automation for the steel industry — real-time wire length calculation and precise placement between metal tubes during production. PLC/SCADA control with Python machine vision.',
-        tech:['Python','Beckhoff TwinCAT3','Structured Text','PySide6 / Qt','GitHub'], tags:['robotics','automation'] },
-      { title:'Quality Control Vision Machine', badge:'Robotico · 2024–Present',
-        emoji:'📐', color:'#06b6d4',
-        desc:'Production monitoring and quality control system for metal sheet dimensional measurements in the steel industry. Real-time vision-based inspection integrated into production lines.',
-        tech:['Python','OpenCV','PySide6 / Qt','VS Code'], tags:['robotics','automation'] },
-      { title:'AI Battery Detection System', badge:'Robotico · Research · 2024',
-        emoji:'♻️', color:'#8b5cf6',
-        desc:'Research project for waste management improvement — AI-powered battery detection from x-ray detector data, combined with pick-and-place robots for automated sorting.',
-        tech:['Python','OpenCV','AI / ML','ROS-1','Pick-and-Place Robots'], tags:['robotics'] },
-      // ── 2023
-      { title:'Autonomous Warehouse Robot', badge:'Dexory · 2023',
+        // FIX: live URL was missing, and the description undersold it badly
+        url:'https://bankapp-3cwp.onrender.com', urlLabel:'Open the live app',
+        desc:'Nine functional modules: account onboarding with KYC-style identity capture and document upload, IBAN transfers, utility bill payments, IRIS instant payments, ATM simulation, card management, an investments view with time-series charting, and a loan calculator producing a full amortisation schedule. Java 21 / Spring Boot API with JWT auth and per-endpoint role-based authorisation, PostgreSQL with Flyway migrations, React 19 + TypeScript front end. Deployed on Render.',
+        tech:['Java 21','Spring Boot','Spring Security','JWT','PostgreSQL','Flyway','React 19','TypeScript','Tailwind','Render'], tags:['fullstack'] },
+      { title:'ShopSphere — MEAN stack e-commerce platform', badge:'2026',
+        emoji:'🛒', color:'#10b981',
+        desc:'Node/Express/MongoDB API in TypeScript with repository, DTO and service layers and dependency injection; JWT auth with role-based middleware; cart and checkout with stock reservation; pagination, filtering and text search. Angular front end with reactive forms, route guards, JWT interceptor and lazy-loaded routes. Jest unit tests, Cypress end-to-end tests, Docker.',
+        tech:['Node','Express','MongoDB','TypeScript','Angular','Jest','Cypress','Docker'], tags:['fullstack'] },
+      { title:'Automated Wire Feeder Machine', badge:'Robotico · 2024–26',
+        emoji:'🏭', color:'#8b5cf6',
+        desc:'Industrial automation for the steel industry — real-time wire length calculation and precise placement between metal tubes during production, on a deterministic Beckhoff TwinCAT 3 control loop in IEC 61131-3 Structured Text. Subsequently patented by Robotico.',
+        tech:['Beckhoff TwinCAT 3','IEC 61131-3','Structured Text','Servo Drives','Encoders'], tags:['robotics','embedded'] },
+      { title:'Sheet-Metal Vision QC System', badge:'Robotico · 2024–26',
+        emoji:'📐', color:'#8b5cf6',
+        desc:'Dimensional quality control for metal sheet production — OpenCV measurement pipeline in Python and C++ with a PySide6 operator HMI, camera-to-machine calibration so measurements drive actuator setpoints, running on a live production line.',
+        tech:['Python','C++','OpenCV','PySide6 / Qt','Camera Calibration'], tags:['robotics'] },
+      { title:'Autonomous Warehouse Robot Firmware', badge:'Dexory · 2023',
         emoji:'🤖', color:'#8b5cf6',
-        desc:'Firmware and software for autonomous stock-scanning warehouse robots with real-time path planning. Designed custom CAN-Open protocol for commands & telemetry, integrated OTA bootloader.',
-        tech:['STM32','C','FreeRTOS','CAN-Open','Feaser Bootloader','ROS-1/2','Platform-IO'], tags:['robotics','embedded'] },
-      // ── 2021–2022
-      { title:'Modular Lithium Battery Management System', badge:'Steatite · 2021–2022',
-        emoji:'🔋', color:'#3b82f6',
-        desc:'Bare-metal firmware for a modular lithium BMS for industrial rugged applications. CAN Bus communication between battery modules, hardware bring-up, system testing and OTA firmware updates via Feaser Open Bootloader.',
-        tech:['AVR','C (Bare-Metal)','CAN Bus','Feaser Bootloader','Hardware Bring-up'], tags:['embedded','electronics'] },
-      // ── 2020
-      { title:'Wearable Health Monitor', badge:'Packet Storm · 2020',
-        emoji:'💓', color:'#ec4899',
-        desc:'BLE wearable device monitoring body temperature, blood oxygen saturation (SpO₂) and heart rate. Full hardware bring-up, sensor integration and wireless communications on Nordic ARM.',
-        tech:['Nordic nRF','C (Bare-Metal)','BLE','Sensors','Hardware Bring-up'], tags:['embedded','electronics'] },
-      // ── 2018–2024
-      { title:'bPower-xx Solar Home Systems', badge:'Bboxx · 2018–2024',
+        desc:'Firmware for the robot\u2019s embedded subsystems on STM32 with FreeRTOS — sensors, lighting, PSU and BMS. Custom CAN-Open protocol for commands and telemetry, OpenBLT bootloader for OTA update across a deployed fleet, and the CAN interface consumed by the ROS control layer.',
+        tech:['STM32','C','FreeRTOS','CAN-Open','OpenBLT','Teensy','Platform-IO'], tags:['robotics','embedded'] },
+      { title:'bPower Solar Home Systems & PAYG Gas', badge:'Bboxx · 2019–24',
         emoji:'☀️', color:'#f59e0b',
-        desc:'Firmware for Bboxx\'s solar home system product range — IoT-connected off-grid solar energy devices deployed across Africa and Asia. End-to-end embedded development from hardware bring-up to production-ready units with GSM remote monitoring.',
-        tech:['ARM STM32','C','Keil RTX RTOS','Bare-Metal C','GSM / IoT','Keil uVision'], tags:['embedded'] },
-      { title:'Gas Pay-As-You-Go Systems', badge:'Bboxx · 2018–2024',
-        emoji:'🔥', color:'#ef4444',
-        desc:'Firmware for Bboxx\'s pay-as-you-go gas cooking product range — IoT-enabled smart gas meters and dispensing systems for off-grid households. Metered gas access with remote top-up and usage monitoring over GSM.',
-        tech:['ARM STM32','C','Keil RTX RTOS','GSM / IoT','Bare-Metal C'], tags:['embedded'] },
-      { title:'Production Test Jigs & Automated Test Systems', badge:'Bboxx · 2018–2024',
+        desc:'Firmware for all 8 core solar and gas products — IoT-connected off-grid energy devices with GSM remote monitoring and pay-as-you-go metering. Fleet grew past 500,000 units serving 3.5 million people across sub-Saharan Africa and Pakistan.',
+        tech:['ARM STM32','C','Keil RTX RTOS','Bare-Metal','GSM','IoT'], tags:['embedded'] },
+      { title:'Production Test Jig Platform', badge:'Bboxx · 2019–24',
         emoji:'🔩', color:'#64748b',
-        desc:'Designed and built automated PCB test systems and production test jigs for quality control of all Bboxx hardware products during manufacturing. Python scripts on Linux / Raspberry Pi driving GPIO, serial and power measurement.',
-        tech:['Python','Linux','Raspberry Pi','GPIO','Hardware Testing'], tags:['embedded','electronics'] },
-      // ── 2018–2019
-      { title:'Satellite Antenna System (Phasor)', badge:'Phasor Solutions · 2018–2019',
+        desc:'Automated PCB test systems and production test jigs for quality control of all hardware products during manufacturing — Python on embedded Linux and Raspberry Pi, cloud-connected, driving GPIO, serial and power measurement.',
+        tech:['Python','Embedded Linux','Raspberry Pi','GPIO','Cloud'], tags:['embedded','fullstack'] },
+      { title:'Modular Lithium BMS', badge:'Steatite · 2021–22',
+        emoji:'🔋', color:'#3b82f6',
+        desc:'Bare-metal AVR firmware for a modular lithium battery management system for ruggedised industrial applications. CAN bus communication between battery modules, hardware bring-up, system testing, and OTA update via OpenBLT.',
+        tech:['AVR','Bare-Metal C','CAN Bus','OpenBLT','Power Electronics'], tags:['embedded'] },
+      { title:'BLE Wearable Health Monitor', badge:'Packet Storm · 2020',
+        emoji:'💓', color:'#ec4899',
+        desc:'Bluetooth Low Energy wearable measuring body temperature, blood oxygen saturation and heart rate. Bare-metal C on ARM Nordic, full hardware bring-up and sensor integration.',
+        tech:['Nordic nRF','Bare-Metal C','Bluetooth LE','Optical Sensors'], tags:['embedded'] },
+      { title:'Beam-Steered Satellite Antenna', badge:'Phasor Solutions · 2018–19',
         emoji:'📡', color:'#3b82f6',
-        desc:'Firmware for the main controller, microwave carrier signal generator and PSU boards of a low-profile electronically beam-steered satellite antenna for communications-on-the-move (in-flight, land, sea).',
-        tech:['STM32','C','Keil RTX RTOS','PIC8','Ethernet','CAN Bus','Custom Bootloader','MPLAB-X'], tags:['embedded','electronics'] },
-      // ── 2016–2018
-      { title:'Apex Chain Hoist Control System', badge:'Kinesys · 2016–2018',
+        desc:'Firmware for the main controller, microwave carrier signal generator and power supply boards of a flat-panel electronically beam-steered satellite antenna — a low-profile array conformal to almost any vehicle surface, for communications-on-the-move in-flight, at sea and over land.',
+        tech:['STM32','C','Keil RTX RTOS','PIC8','Ethernet','CAN Bus','NAND/NOR Flash FS','Custom Bootloader'], tags:['embedded'] },
+      { title:'Apex Chain Hoist Control — SIL 3', badge:'🏅 Kinesys · 2016–18',
         emoji:'🎭', color:'#f59e0b',
-        desc:'Safety-critical variable-speed chain hoist motion control for stage automation and live entertainment. Real-time control logic, data logging, custom firmware transfer protocol and full safety compliance.',
-        tech:['ARM Kinetis','C','uTasker RTOS','Modbus TCP/RTU','RS485','SD Card','Flash FS'], tags:['embedded','automation'] },
-      { title:'DigiHoist Digital Control System', badge:'Kinesys · 2016–2018',
-        emoji:'🎪', color:'#f59e0b',
-        desc:'Digital hoist control system for professional rigging and stage automation. Precision digital variable-speed control with real-time diagnostics, safety monitoring and communications.',
-        tech:['ARM Kinetis','C','uTasker RTOS','Modbus TCP/RTU','RS485'], tags:['embedded','automation'] },
-      // ── 2014–2016
-      { title:'Centrifuge Tube Reader', badge:'🏅 Patent GB1603432.4',
+        desc:'Safety-critical variable-speed chain hoist motion control certified to EN 61508-SIL3 and DIN 56950, compliant with DGUV 17. Sub-millimetre positioning, true zero-speed load holding with open brakes, SIL 3 monitoring of speed, ramps, load, position and brakes for loads moving above people.',
+        tech:['ARM Kinetis','C','uTasker RTOS','EN 61508 SIL 3','DIN 56950','SSI Encoders','PID','Modbus'], tags:['embedded','robotics'] },
+      { title:'Centrifuge Tube Reader', badge:'🏅 UK Patent GB1603432.4',
         emoji:'🔬', color:'#06b6d4',
-        desc:'Invented and developed an embedded instrument measuring liquid/solid volume in centrifuge tubes via image processing. Custom AI algorithms for geometry recognition. Patent GB1603432.4.',
-        tech:['C++','Python','OpenCV','Qt Creator','Raspberry Pi','Linux','PIC'], tags:['robotics','electronics','embedded'] },
-      { title:'Centrifuge Data Logger', badge:'Stanhope Seta · 2014–2016',
+        desc:'Invented and built an optical instrument measuring liquid and solid volumes in centrifuge tubes by image processing, with custom feature-geometry recognition algorithms and assisted parameter training across a wide image set. Named inventor on the patent.',
+        tech:['C++','Python','OpenCV','Qt Creator','Embedded Linux','Raspberry Pi','PIC'], tags:['robotics','embedded'] },
+      { title:'Centrifuge Data Logger & Colour of Grease', badge:'Stanhope Seta · 2014–16',
         emoji:'📊', color:'#06b6d4',
-        desc:'Miniature data logger designed to attach to volumetric tubes inside a centrifuge — recording high forces and high temperatures during operation and transferring data to the Tube Reader for display.',
-        tech:['Embedded C','PIC','MPLAB-X','PCB Design','Hardware Bring-up'], tags:['embedded','electronics'] },
-      { title:'Colour of Grease Instrument', badge:'Stanhope Seta · 2014–2016',
-        emoji:'🎨', color:'#10b981',
-        desc:'Optical instrument measuring colour difference between grease samples and displaying results on chromaticity diagrams of various colour systems. Used in oil & gas product quality testing.',
-        tech:['C++','OpenCV','Qt Creator','Python','Raspberry Pi','Optical Design'], tags:['robotics','electronics'] },
-      // ── 2014
-      { title:'Motorsport GPS Telemetry System', badge:'GEMS · 2014',
+        desc:'A miniature logger resistant to high temperature and high mechanical force, mounted on volumetric tubes during centrifuge tests; and an optical instrument measuring colour difference between grease samples on chromaticity diagrams.',
+        tech:['Embedded C','PIC','MPLAB-X','C++','OpenCV','PCB Design','Optical Design'], tags:['embedded','robotics'] },
+      { title:'Motorsport GPS & CAN Telemetry over RF', badge:'GEMS · 2014',
         emoji:'🏎️', color:'#ef4444',
-        desc:'Transmitter module for racing cars reading GPS over serial and broadcasting CAN Bus data via RF. Receiver module receiving RF, decoding CAN Bus data and feeding a PC GUI for display and logging.',
-        tech:['ARM Freescale','C (Bare-Metal)','Assembly','CAN Bus','GPS','RF','OrCAD'], tags:['embedded','electronics'] },
-      // ── 2013–2014
-      { title:'Industrial Battery Charger HMI', badge:'MSc Final Project · 2013–2014',
+        desc:'Transmitter reading GPS over serial, converting and forwarding to the vehicle CAN bus and transmitting CAN-formatted data over RF; matching receiver decoding RF back to serial for a PC GUI. Bare-metal C and assembly on Freescale ARM.',
+        tech:['Freescale ARM','Bare-Metal C','Assembly','CodeWarrior','CAN Bus','GPS','RF','OrCAD'], tags:['embedded'] },
+      { title:'Industrial Battery Charger HMI', badge:'MSc final project · 2013–14',
         emoji:'🖥️', color:'#8b5cf6',
-        desc:'C# .NET Server/Client application controlling 1kW thyristor industrial battery chargers. Cross-compiled for ARM Windows Embedded CE touch panel, Windows PC executable and HTML/JS web interface via CAN Bus.',
-        tech:['C#','.NET','Windows CE','ARM (cross-compile)','HTML/CSS/JS','CAN Bus','Visual Studio'], tags:['electronics','fullstack'] },
-      // ── 2011
-      { title:'Four-legged Autonomous Robot', badge:'HTR Placement · 2011',
+        desc:'C#/.NET server and client applications controlling 1 kW thyristor industrial battery chargers over CAN bus — cross-compiled for an ARM Windows Embedded CE touch panel, plus a Windows desktop build and an HTML/JavaScript web HMI served by the panel\u2019s embedded server.',
+        tech:['C#','.NET','Windows Embedded CE','ARM cross-compile','HTML/CSS/JS','CAN Bus'], tags:['embedded','fullstack'] },
+      { title:'Four-Legged Autonomous Robot', badge:'HTR placement · 2011',
         emoji:'🦾', color:'#8b5cf6',
-        desc:'Developed and assembled a four-legged autonomous robot platform for kinematics algorithm research. Integrated sensors and actuators, implemented control algorithms, performed calibration and testing.',
-        tech:['Electronics','Robotics','Sensors & Actuators','Kinematics','PCB Assembly'], tags:['robotics','electronics'] },
-      { title:'CNC Mill', badge:'BEng Final — 100% · 2011',
+        desc:'Assembled, wired and programmed a four-legged autonomous robot platform for kinematics algorithm research. Sensor and actuator integration, system testing, calibration and schematic capture. Merit-based productivity bonus.',
+        tech:['Servo Actuators','Sensors','Kinematics','Schematic Capture','PCB Assembly'], tags:['robotics','embedded'] },
+      { title:'CNC Mill', badge:'BEng final — 100% · 2011',
         emoji:'⚙️', color:'#f59e0b',
-        desc:'Full hardware and embedded software for a CNC mill. 3D CAD coordinates extracted by PC software and sent via parallel port to a microcontroller driving stepper motors via a custom motor driver circuit.',
-        tech:['Embedded C','Stepper Motors','PIC','MPLAB-X','CAD'], tags:['embedded','electronics'] },
-      // ── 2008–2010
-      { title:'Solid-State Guitar Amplifier & Effects', badge:'ANS Audio · 2008–2010',
-        emoji:'🎸', color:'#8b5cf6',
-        desc:'Designed and built a solid-state electric guitar amplifier from scratch. Assisted in vacuum tube amplifier and guitar effects pedal design, and developed an AVR microcontroller-driven automated transformer winding machine.',
-        tech:['Analog Electronics','AVR','PCB Design','PCB Assembly','Audio Engineering','Tube Circuits'], tags:['electronics'] },
+        desc:'Full hardware and embedded software for a CNC mill. PC software extracts Cartesian coordinates and tool paths from a 3D CAD model and sends them to a microcontroller driving stepper motors through a custom driver circuit.',
+        tech:['Embedded C','PIC','MPLAB-X','Stepper Motors','CAD'], tags:['embedded'] },
     ],
 
     // ── Helpers ──
-    getCurrentFocus() {
-      return this.focuses.find(f => f.id === this.activeFocus) || this.focuses[0];
-    },
-    getCurrentFocusColor() {
-      return this.getCurrentFocus().color;
-    },
-    getFocusById(id) {
-      return this.focuses.find(f => f.id === id) || { icon:'', label: id, color:'#64748b' };
-    },
-    isRelevant(job) {
-      return this.activeFocus === 'all' || job.tags.includes(this.activeFocus);
-    },
+    getCurrentFocus() { return this.focuses.find(f => f.id === this.activeFocus) || this.focuses[0]; },
+    getCurrentFocusColor() { return this.getCurrentFocus().color; },
+    getFocusById(id) { return this.focuses.find(f => f.id === id) || { icon:'', label:id, color:'#64748b' }; },
     getRelevantCount() {
       if (this.activeFocus === 'all') return this.jobs.length;
       return this.jobs.filter(j => j.tags.includes(this.activeFocus)).length;
     },
+    // Strictly reverse-chronological by end date, so the timeline reads as one sequence.
+    sortedJobs() {
+      const endOf = p => {
+        const m = p.match(/–\s*([A-Za-z]{3})?\s*(\d{4})/);
+        if (!m) return 0;
+        const months = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+        return parseInt(m[2]) * 100 + (months[m[1]] || 12);
+      };
+      return [...this.jobs].sort((a,b) => endOf(b.period) - endOf(a.period));
+    },
     extractJobKeywords() {
       const text = this.jobDesc.toLowerCase();
       if (!text.trim()) { this.jobKeywords = []; return; }
-
-      // Build master list of all known terms from CV
       const allTerms = new Set();
-      for (const job of this.jobs) {
-        (job.tech || []).forEach(t => allTerms.add(t));
-      }
-      for (const row of this.skillRows) {
-        (row.items || []).forEach(t => allTerms.add(t));
-      }
-      for (const proj of this.projects) {
-        (proj.tech || []).forEach(t => allTerms.add(t));
-      }
-
-      // Match terms that appear in the job description
+      this.jobs.forEach(j => (j.tech||[]).forEach(t => allTerms.add(t)));
+      this.skillRows.forEach(r => (r.items||[]).forEach(t => allTerms.add(t)));
+      this.projects.forEach(p => (p.tech||[]).forEach(t => allTerms.add(t)));
       const found = [];
       for (const term of allTerms) {
-        const tl = term.toLowerCase();
-        // word-boundary aware match
-        const escaped = tl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const re = new RegExp('(?<![a-z])' + escaped + '(?![a-z])', 'i');
-        if (re.test(text)) found.push(term);
+        const escaped = term.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (new RegExp('(?<![a-z])' + escaped + '(?![a-z])', 'i').test(text)) found.push(term);
       }
-
-      // Sort by length desc (more specific terms first)
-      found.sort((a, b) => b.length - a.length);
-      this.jobKeywords = found.slice(0, 20);
+      found.sort((a,b) => b.length - a.length);
+      this.jobKeywords = found.slice(0, 24);
     },
     matchesSearch(item) {
       const q = this.searchQuery.trim().toLowerCase();
       if (!q) return true;
-      const tech = (item.tech || []).concat(item.items || []);
-      if (q.length <= 2) {
-        const shortFields = tech.concat([item.degree, item.title].filter(Boolean));
-        return shortFields.some(f => {
-          if (!f) return false;
-          const tokens = f.toLowerCase().split(/[\s\/,\-&]+/);
-          return tokens.some(t => t === q || (t.startsWith(q) && !/[a-z]/.test(t[q.length] || '')));
-        });
-      }
       const fields = [
-        item.role, item.company, item.title, item.degree, item.school, item.name,
-        ...tech,
-        ...(item.tags || []),
-        ...(item.bullets || []),
-        item.desc, item.summary, item.body,
+        item.role, item.company, item.title, item.cat, item.institution, item.where, item.desc,
+        ...(item.tech || []), ...(item.items || []), ...(item.tags || []), ...(item.bullets || []),
       ];
-      return fields.some(f => f && f.toLowerCase().includes(q));
-    },
-    getTimelineEntries() {
-      const sorted = [...this.jobs].sort((a, b) => {
-        const ya = parseInt(a.period.match(/\d{4}/)?.[0]) || 0;
-        const yb = parseInt(b.period.match(/\d{4}/)?.[0]) || 0;
-        return yb - ya;
-      });
-      const entries = [];
-      let prevYear = null;
-      for (const job of sorted) {
-        const year = parseInt(job.period.match(/\d{4}/)?.[0]) || 0;
-        if (prevYear !== null) {
-          for (let y = prevYear - 1; y > year; y--) {
-            entries.push({ _type: 'yearMarker', year: y });
-          }
-        }
-        entries.push({ _type: 'job', _startYear: year, _jobRef: job });
-        prevYear = year;
-      }
-      return entries;
-    },
-    getFilteredSkills() {
-      return this.skillRows;
+      return fields.some(f => f && String(f).toLowerCase().includes(q));
     },
     getTypeColor(type) {
       if (type.includes('Permanent')) return '#10b981';
@@ -1108,17 +970,14 @@ function cvApp() {
 
     init() {
       this.$watch('dark', v => localStorage.setItem('cv-dark', v));
-      // Entrance animations
       const obs = new IntersectionObserver(entries => {
         entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
       }, { threshold: 0.08 });
       document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-      // Scroll spy
-      const sectionEls = this.sections.map(s => document.getElementById(s.id)).filter(Boolean);
       const spy = new IntersectionObserver(entries => {
         entries.forEach(e => { if (e.isIntersecting) this.activeSection = e.target.id; });
       }, { rootMargin: '-35% 0px -55% 0px' });
-      sectionEls.forEach(el => spy.observe(el));
+      this.sections.map(s => document.getElementById(s.id)).filter(Boolean).forEach(el => spy.observe(el));
     },
   }
 }
